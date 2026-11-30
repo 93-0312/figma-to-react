@@ -907,6 +907,83 @@
       "figmaNodeId": "1953:18656",
       "notes": "P.V UI Kit Input File (Node 1953:18656, Page 1953:9019). rounded-[10px], 4종 사이즈, 파일 선택 문구 및 ChevronDownIcon.",
       "figmaPage": "1953:9019"
+    },
+    {
+      "name": "Attachment",
+      "file": "src/components/ui/attachment.tsx",
+      "story": "src/stories/attachment.story.tsx",
+      "figmaPage": "2229:14123",
+      "figmaNodeId": "2229:15062",
+      "variants": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ],
+        "size": [
+          "default",
+          "small",
+          "xsmall"
+        ],
+        "state": [
+          "default",
+          "idle",
+          "error",
+          "send"
+        ],
+        "mediaType": [
+          "icon",
+          "image",
+          "destructive"
+        ]
+      },
+      "notes": "P.V UI Kit Attachment (Page 2229:14123, Node 2229:15062). Horizontal/Vertical 카드 레이아웃, 미디어 썸네일/아이콘 프리뷰, 액션 버튼(다운로드/삭제) 및 업로드 프로그레스/에러 상태 지원."
+    },
+    {
+      "name": "Item",
+      "file": "src/components/ui/item.tsx",
+      "story": "src/stories/item.story.tsx",
+      "figmaPage": "1999:10097",
+      "figmaNodeId": "1999:10197",
+      "variants": {
+        "size": [
+          "default",
+          "small",
+          "xsmall"
+        ],
+        "variant": [
+          "default",
+          "outline",
+          "muted"
+        ],
+        "interaction": [
+          "none",
+          "default",
+          "hover"
+        ]
+      },
+      "notes": "P.V UI Kit Item (Page 1999:10097, Node 1999:10197). 리스트 아이템, 설정 행, 좌우 슬롯(아이콘, 스위치, 뱃지 등) 및 3종 크기/변형 지원."
+    },
+    {
+      "name": "Marker",
+      "file": "src/components/ui/marker.tsx",
+      "story": "src/stories/marker.story.tsx",
+      "figmaPage": "2228:14120",
+      "figmaNodeId": "2229:15944",
+      "variants": {
+        "variant": [
+          "horizontal",
+          "button",
+          "spinner",
+          "link",
+          "vertical"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus"
+        ]
+      },
+      "notes": "P.V UI Kit Marker (Page 2228:14120, Node 2229:15944). 가이드/상태 인라인 마커, 클릭형 chevron 버튼 마커, 스피너 로딩 마커 지원."
     }
   ]
 }

@@ -29,6 +29,10 @@ import {
   CornerDownLeft,
   Play,
   Pause,
+  File,
+  FileText,
+  Image as LucideImage,
+  Paperclip,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
@@ -102,6 +106,11 @@ export const ReturnIcon = createIcon(CornerDownLeft, "ReturnIcon");
 export const PlayIcon = createIcon(Play, "PlayIcon");
 export const PauseIcon = createIcon(Pause, "PauseIcon");
 
+export const FileIcon = createIcon(File, "FileIcon");
+export const FileTextIcon = createIcon(FileText, "FileTextIcon");
+export const ImageIcon = createIcon(LucideImage, "ImageIcon");
+export const PaperclipIcon = createIcon(Paperclip, "PaperclipIcon");
+
 // 원본 Lucide 컴포넌트도 필요 시 직접 import 가능하도록 re-export
 export {
   ChevronDown,
@@ -122,4 +131,7 @@ export {
   CornerDownLeft,
   Play,
   Pause,
+  File,
+  FileText,
+  Paperclip,
 };

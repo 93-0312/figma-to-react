@@ -41,6 +41,9 @@ import { meterStory } from "./stories/meter.story";
 import { compactPaginationStory } from "./stories/compact-pagination.story";
 import { fieldsetStory } from "./stories/fieldset.story";
 import { loaderStory } from "./stories/loader.story";
+import { attachmentStory } from "./stories/attachment.story";
+import { itemStory } from "./stories/item.story";
+import { markerStory } from "./stories/marker.story";
 
 // P.V UI Kit 공식 구조와 통합된 정예 컴포넌트 목록 (단일 + 그룹 통합)
 const STORIES: Story[] = [
@@ -57,6 +60,8 @@ const STORIES: Story[] = [
   autocompleteStory,
   fieldStory,
   labelStory,
+  itemStory,              // Item (List Item / Row / Slots)
+  markerStory,            // Marker (Guide / Button / Spinner / Link Marker)
   formStory,
   fieldsetStory,
   dialogStory,
@@ -72,6 +77,7 @@ const STORIES: Story[] = [
   compactPaginationStory,
   toolbarStory,
   cardStory,
+  attachmentStory,        // Attachment (Horizontal / Vertical Cards & Media)
   separatorStory,
   badgeStory,
   avatarStory,            // Avatar & Avatar Group 통합

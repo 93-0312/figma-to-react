@@ -88,3 +88,26 @@ export { DatePicker, defaultFormatDate } from "./date-picker";
 export type { DatePickerProps } from "./date-picker";
 export { Slider } from "./slider";
 export type { SliderProps } from "./slider";
+export {
+  AttachmentCard,
+  AttachmentMedia,
+  AttachmentAction,
+  AttachmentActions,
+  AttachmentContent,
+  AttachmentTitle,
+  AttachmentDescription,
+} from "./attachment";
+export type {
+  AttachmentCardProps,
+  AttachmentMediaProps,
+  AttachmentActionProps,
+  AttachmentOrientation,
+  AttachmentSize,
+  AttachmentState,
+  AttachmentMediaType,
+} from "./attachment";
+export { Item, ItemTitle, ItemDescription } from "./item";
+export type { ItemProps, ItemSize, ItemVariant, ItemInteraction } from "./item";
+export { Marker } from "./marker";
+export type { MarkerProps, MarkerVariant, MarkerState } from "./marker";
+export * from "./icons";
