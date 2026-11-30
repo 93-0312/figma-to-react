@@ -2,24 +2,26 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 
 /**
- * Tabs — Figma "BO UI Kit" Tabs(node 7722:82). 관련 패널 전환.
+ * Tabs — P.V UI Kit Tabs (Node 1953:12386, Page 1953:9037).
  *
- * Type: Default(알약 — bg-accent 트랙 + 선택 탭 흰 카드+shadow) / WithLine(밑줄).
- * 합성: Tabs(상태) > TabsList > TabsTrigger / TabsContent. (Figma VariableID:5632:2342 #eff2f7 = accent, 2026-07-14 갱신.)
- * 제어/비제어(value/defaultValue/onValueChange).
- *
- * 접근성: roving tabindex(선택 탭만 Tab 순서에 포함) + ←/→/Home/End 로 탭 이동·활성화(automatic
- * activation, APG Tabs 패턴). 탭↔패널은 useId 기반 id/aria-controls/aria-labelledby 로 연결.
+ * P.V UI Kit 스펙:
+ * - 2가지 스타일: Default (Segmented 알약형) / Line (하단 밑줄형)
+ * - 3가지 규격: Small (26px) / Default (35px) / Large (40px)
+ * - 탭 아이템 확장: Icon 슬롯, Counter 뱃지 슬롯 지원
+ * - SEED Design 150ms cubic-bezier(0.2, 0, 0, 1) 인터랙션 및 햅틱 축소 (active:scale-[0.97])
+ * - WAI-ARIA role="tablist"/"tab"/"tabpanel", 방향키 자동 탐색 (Roving tabindex) 완전 지원
  */
 type TabsVariant = "default" | "line";
+type TabsSize = "sm" | "default" | "lg";
+
 interface TabsContextValue {
   value?: string;
   setValue: (v: string) => void;
   variant: TabsVariant;
+  size: TabsSize;
   baseId: string;
 }
 
-/** value 를 id 로 쓸 수 있게 공백 제거 (id/aria-controls 는 공백 불허) */
 const idSafe = (v: string) => v.replace(/\s+/g, "_");
 const TabsContext = React.createContext<TabsContextValue | null>(null);
 const useTabs = () => {
@@ -33,19 +35,34 @@ export interface TabsProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "o
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   variant?: TabsVariant;
+  size?: TabsSize;
 }
 
 const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
-  ({ className, value, defaultValue, onValueChange, variant = "default", children, ...props }, ref) => {
+  (
+    {
+      className,
+      value,
+      defaultValue,
+      onValueChange,
+      variant = "default",
+      size = "default",
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const isControlled = value !== undefined;
     const [internal, setInternal] = React.useState(defaultValue);
     const current = isControlled ? value : internal;
     const baseId = React.useId();
+
     return (
       <TabsContext.Provider
         value={{
           value: current,
           variant,
+          size,
           baseId,
           setValue: (v) => {
             if (!isControlled) setInternal(v);
@@ -53,7 +70,12 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
           },
         }}
       >
-        <div ref={ref} data-node-id="7722:82" className={cn("flex flex-col gap-3", className)} {...props}>
+        <div
+          ref={ref}
+          data-node-id="1953:12386"
+          className={cn("flex flex-col gap-3", className)}
+          {...props}
+        >
           {children}
         </div>
       </TabsContext.Provider>
@@ -62,9 +84,15 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
 );
 Tabs.displayName = "Tabs";
 
-const TabsList = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => {
-    const { variant } = useTabs();
+export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
+  size?: TabsSize;
+}
+
+const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(
+  ({ className, size: propSize, ...props }, ref) => {
+    const { variant, size: ctxSize } = useTabs();
+    const size = propSize ?? ctxSize;
+
     return (
       <div
         ref={ref}
@@ -72,8 +100,13 @@ const TabsList = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEl
         className={cn(
           "inline-flex items-center",
           variant === "default"
-            ? "gap-0.5 rounded-radius-lg bg-accent p-0.5"
-            : "gap-1 border-b border-border",
+            ? cn(
+                "rounded-[10px] bg-secondary/80 p-1 text-muted-foreground",
+                size === "sm" && "h-7 p-0.5",
+                size === "default" && "h-9",
+                size === "lg" && "h-11 p-1.5"
+              )
+            : "gap-4 border-b border-border text-muted-foreground",
           className
         )}
         {...props}
@@ -85,11 +118,17 @@ TabsList.displayName = "TabsList";
 
 export interface TabsTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value: string;
+  /** 아이콘 슬롯 */
+  icon?: React.ReactNode;
+  /** 숫자 또는 카운터 슬롯 */
+  count?: number | string;
 }
+
 const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  ({ className, value, ...props }, ref) => {
-    const { value: current, setValue, variant, baseId } = useTabs();
+  ({ className, value, icon, count, children, ...props }, ref) => {
+    const { value: current, setValue, variant, size, baseId } = useTabs();
     const active = current === value;
+
     return (
       <button
         ref={ref}
@@ -118,21 +157,49 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
           if (next.dataset.value != null) setValue(next.dataset.value);
         }}
         className={cn(
-          "inline-flex min-w-9 items-center justify-center gap-1 text-sm font-medium outline-none transition-colors",
-          "focus-visible:ring-[3px] focus-visible:ring-offset-0 focus-visible:ring-disabled/[0.07] disabled:pointer-events-none disabled:opacity-[0.64]",
+          "inline-flex items-center justify-center gap-1.5 whitespace-nowrap font-medium select-none outline-none",
+          "transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+          "focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+          "disabled:pointer-events-none disabled:opacity-50",
+          "active:scale-[0.97]",
+          // 크기별 폰트 & 패딩
+          size === "sm" && "px-2 py-0.5 text-xs",
+          size === "default" && "px-3 py-1 text-sm",
+          size === "lg" && "px-4 py-1.5 text-base",
+          // 스타일별 액티브 표시
           variant === "default"
             ? cn(
-                "rounded-radius-lg px-2 py-1.5",
-                active ? "bg-card text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground"
+                "rounded-[8px]",
+                active
+                  ? "bg-card text-foreground shadow-xs font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
               )
             : cn(
-                "-mb-px border-b-2 px-2 pb-2",
-                active ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+                "-mb-px border-b-2 font-medium",
+                active
+                  ? "border-primary text-foreground font-semibold"
+                  : "border-transparent text-muted-foreground hover:border-neutral-300 hover:text-foreground"
               ),
           className
         )}
+        data-node-id="1953:11877"
         {...props}
-      />
+      >
+        {icon && <span className="inline-flex shrink-0 [&>svg]:size-4">{icon}</span>}
+        <span>{children}</span>
+        {count !== undefined && (
+          <span
+            className={cn(
+              "inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none",
+              active
+                ? "bg-secondary text-foreground"
+                : "bg-secondary/60 text-muted-foreground"
+            )}
+          >
+            {count}
+          </span>
+        )}
+      </button>
     );
   }
 );
@@ -151,7 +218,10 @@ const TabsContent = React.forwardRef<HTMLDivElement, TabsContentProps>(
         role="tabpanel"
         id={`${baseId}-panel-${idSafe(value)}`}
         aria-labelledby={`${baseId}-tab-${idSafe(value)}`}
-        className={cn("text-sm text-foreground", className)}
+        className={cn(
+          "text-sm text-foreground outline-none transition-opacity duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+          className
+        )}
         {...props}
       />
     );

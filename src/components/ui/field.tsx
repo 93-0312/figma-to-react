@@ -1,85 +1,115 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
+import { Label } from "./label";
 
 /**
- * Field — Figma "BO UI Kit" Field 컴포넌트(node 7745:713)를 옮긴 폼 필드 래퍼.
+ * Field — P.V UI Kit Field 컴포넌트 (Page 1953:9016, Vertical Node 1953:20683, Horizontal Node 1953:20777).
  *
- * 구조: [Label(+필수 *)] + [컨트롤(children)] + [보조 영역].
- * Figma 의 `Type` 변형(상호 배타) → 보조 영역의 종류로 매핑:
- *  | Type        | 보조 영역 렌더                                            |
- *  | Default     | 없음                                                      |
- *  | Error       | <p> 에러 텍스트 (destructive-foreground 빨강, text-xs)   |
- *  | Description | <p> 설명 텍스트 (muted-foreground, text-xs)               |
- *  | Validity    | muted 배경 박스(radius-lg) + 텍스트 (foreground, text-xs) |
+ * 구조: [Label(+필수 *)] + [컨트롤(children)] + [보조 영역(Description / Error / Validity)].
+ * - Vertical: 세로 배치 (gap-2), 라벨(14px Pretendard medium) + 컨트롤 + 설명/에러(14px Pretendard regular)
+ * - Horizontal: 가로 배치 (items-center justify-between), 라벨과 인풋 좌우 정렬
  *
- * 보조 텍스트는 error 가 우선(error 가 있으면 description 은 숨김). validity 박스는 독립.
- * label/control gap = 6px(spacing/1-5), 보조 영역과의 gap = 8px(spacing/2).
- *
- * 참고(의도된 디자인 변환): Figma label 토큰은 Inter Medium 이지만, 이 프로젝트는
- * sans 를 Pretendard 로 표준화하므로 `font-medium`(Pretendard Medium)으로 옮긴다.
- *
- * @see https://coss.com/ui/docs/components/field
+ * 보조 텍스트: error가 우선 표시됨(error가 있으면 description은 숨김).
  */
 export interface FieldProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: React.ReactNode;
   /** 필수 표시(*) */
   required?: boolean;
-  /** 컨트롤과 label 을 연결할 id (label htmlFor + 권장: 컨트롤 id 동일) */
+  /** 컨트롤과 label 을 연결할 id (label htmlFor + 컨트롤 id 동일 권장) */
   htmlFor?: string;
-  /** 회색 설명 텍스트 */
+  /** 회색 설명 텍스트 (14px regular text-muted-foreground) */
   description?: React.ReactNode;
-  /** 빨간 에러 텍스트 (있으면 description 대신 표시) */
+  /** 빨간 에러 텍스트 (14px regular text-destructive) */
   error?: React.ReactNode;
-  /** muted 배경 박스 안내 */
+  /** 안내 박스 */
   validity?: React.ReactNode;
-  /** 폼 컨트롤 (Input, Select 등) */
+  /** 배치 방향: vertical (기본) | horizontal */
+  orientation?: "vertical" | "horizontal";
+  /** 폼 컨트롤 (Input, Select, Switch, Textarea 등) */
   children?: React.ReactNode;
 }
 
 const Field = React.forwardRef<HTMLDivElement, FieldProps>(
   (
-    { className, label, required = false, htmlFor, description, error, validity, children, ...props },
+    {
+      className,
+      label,
+      required = false,
+      htmlFor,
+      description,
+      error,
+      validity,
+      orientation = "vertical",
+      children,
+      ...props
+    },
     ref
   ) => {
+    const isHorizontal = orientation === "horizontal";
+
     return (
       <div
         ref={ref}
-        className={cn("flex w-full flex-col gap-2", className)}
-        data-node-id="7745:713"
+        className={cn(
+          "flex w-full",
+          isHorizontal ? "flex-col gap-1.5" : "flex-col gap-2",
+          className
+        )}
+        data-node-id={isHorizontal ? "1953:20777" : "1953:20683"}
         {...props}
       >
-        {/* Container: label + control */}
-        <div className="flex flex-col gap-1.5">
-          {label != null && (
-            <label
-              htmlFor={htmlFor}
-              className="flex items-center gap-1.5 text-sm font-medium leading-5 text-foreground"
-            >
-              {label}
-              {required && (
-                <span className="text-destructive-foreground" aria-hidden>
-                  *
-                </span>
-              )}
-            </label>
-          )}
-          {children}
-        </div>
+        {isHorizontal ? (
+          <div className="flex items-center justify-between gap-4">
+            {label != null && (
+              <Label
+                htmlFor={htmlFor}
+                state={error ? "error" : "default"}
+                className="gap-1 cursor-pointer shrink-0"
+              >
+                {label}
+                {required && (
+                  <span className="text-destructive font-semibold" aria-hidden>
+                    *
+                  </span>
+                )}
+              </Label>
+            )}
+            <div className="flex-1 flex justify-end">{children}</div>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            {label != null && (
+              <Label
+                htmlFor={htmlFor}
+                state={error ? "error" : "default"}
+                className="gap-1 cursor-pointer"
+              >
+                {label}
+                {required && (
+                  <span className="text-destructive font-semibold" aria-hidden>
+                    *
+                  </span>
+                )}
+              </Label>
+            )}
+            {children}
+          </div>
+        )}
 
         {/* 보조 영역 */}
         {error != null ? (
-          <p className="text-xs leading-[14px] tracking-[0.12px] text-destructive-foreground">
+          <p className="text-sm leading-5 text-destructive transition-all">
             {error}
           </p>
         ) : description != null ? (
-          <p className="text-xs leading-[14px] tracking-[0.12px] text-muted-foreground">
+          <p className="text-sm leading-5 text-muted-foreground transition-all">
             {description}
           </p>
         ) : null}
 
         {validity != null && (
-          <div className="rounded-radius-lg bg-secondary p-2">
-            <p className="text-xs leading-[14px] tracking-[0.12px] text-foreground">
+          <div className="rounded-[10px] bg-secondary/50 p-2.5">
+            <p className="text-xs leading-4 text-foreground">
               {validity}
             </p>
           </div>

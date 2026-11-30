@@ -1,30 +1,53 @@
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
+const labelVariants = cva(
+  "inline-flex items-center text-sm leading-5 transition-colors peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+  {
+    variants: {
+      weight: {
+        medium: "font-medium",
+        normal: "font-normal",
+      },
+      state: {
+        default: "text-foreground",
+        error: "text-destructive",
+      },
+      layout: {
+        block: "w-full",
+        inline: "inline-flex",
+      },
+    },
+    defaultVariants: {
+      weight: "medium",
+      state: "default",
+      layout: "inline",
+    },
+  }
+);
+
 /**
- * Label — Figma "BO UI Kit" Label 컴포넌트(node 7658:2157).
+ * Label — P.V UI Kit Label (Page 1953:9021, Node 1953:18500).
  *
- * 폼 컨트롤에 연결되는 접근성 라벨. text-xs(12px, Pretendard Medium, tracking 0.12) + foreground.
+ * 폼 컨트롤에 연결되는 접근성 라벨.
+ * 14px Pretendard (Medium / Normal) + foreground (Default / Error).
  * `htmlFor` 로 컨트롤과 연결한다.
- *
- * @see https://coss.com/ui/docs/components/label
  */
-export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;
+export interface LabelProps
+  extends React.LabelHTMLAttributes<HTMLLabelElement>,
+    VariantProps<typeof labelVariants> {}
 
 const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
-  ({ className, ...props }, ref) => (
+  ({ className, weight, state, layout, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn(
-        "inline-flex items-center text-xs font-medium text-foreground",
-        "peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
-        className
-      )}
-      data-node-id="7658:2157"
+      className={cn(labelVariants({ weight, state, layout }), className)}
+      data-node-id="1953:18500"
       {...props}
     />
   )
 );
 Label.displayName = "Label";
 
-export { Label };
+export { Label, labelVariants };

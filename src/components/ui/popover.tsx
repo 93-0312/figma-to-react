@@ -3,29 +3,20 @@ import { cn } from "../../lib/utils";
 import { useControllableOpen, useFocusTrap, useA11yIds, useRegisterPresence } from "./overlay";
 
 /**
- * Popover — Figma "BO UI Kit" Popover(node 7751:2411)를 옮긴 비모달 플로팅 패널.
- * 트리거 근처에 떠서 임의 콘텐츠(폼/텍스트 등)를 담는다.
+ * Popover — P.V UI Kit Popover (Page 1953:9024, Node 1953:17325).
+ * 트리거 근처에 떠서 임의 콘텐츠(폼/텍스트 등)를 담는 비모달 플로팅 패널.
  *
  * 합성: Popover > PopoverTrigger + PopoverContent > PopoverHeader(PopoverTitle/PopoverDescription) + 임의 children.
  * Figma 구조 매핑:
- *  - 패널: w-80(320) · p-4(16) · gap-3(12) · bg-popover · rounded-radius(10) · shadow-overlay
- *    (DROP 0/4/6/-4 5% + 0/10/15/-3 5% = 기존 `shadow-overlay` 토큰과 동일값).
- *  - 테두리: Figma 는 별도 "Background" 오버레이 프레임의 0.5px #e6eaf0 스트로크 @ opacity 50%
- *    → `border border-border/50` 로 근사(0.5px 는 웹에서 1px 로 — 값 차이는 보고됨).
- *  - Title(TEXT prop) → PopoverTitle: 14/20 medium foreground.
- *  - Description(TEXT prop) → PopoverDescription: 14/20 regular muted-foreground(#0f172b@50%).
+ *  - 패널: w-80(320) · p-4(16) · gap-3(12) · bg-popover · rounded-[14px] · border border-border · shadow-lg
+ *  - SEED 인터랙션: 150ms ease-[cubic-bezier(0.2,0,0,1)] 부드러운 페이드/스케일 진입
+ *  - Title → PopoverTitle: 14/20 Pretendard medium foreground.
+ *  - Description → PopoverDescription: 14/20 Pretendard regular text-muted-foreground.
  *  - Texts 프레임(gap 4) → PopoverHeader(gap-1).
- *  - slot-popover-items(SLOT) → PopoverContent 의 children (Figma 예시는 Textarea + Button).
  *
  * 동작/접근성: 트리거 aria-haspopup="dialog" + aria-expanded + aria-controls. 클릭 토글,
- * 바깥 클릭/ESC 로 닫힘(ESC 는 트리거로 포커스 복귀 — useFocusTrap 의 복원 로직 재사용).
- * 패널 role="dialog" + aria-labelledby/describedby(제목/설명이 렌더된 경우에만).
- *
- * ※ overlay.tsx `useOverlayBehavior` 는 재사용하지 않음(문서화된 결정) — body 스크롤 잠금이
- *   비모달 팝오버 UX 에 부적합. ESC 닫기는 패널 로컬 keydown 으로 처리한다.
- *   포지셔닝은 Select 패널과 동일하게 포털 없이 relative 루트 + absolute(top-full) 방식.
- *
- * @see https://coss.com/ui/docs/components/popover
+ * 바깥 클릭/ESC 로 닫힘(ESC 는 트리거로 포커스 복귀).
+ * 패널 role="dialog" + aria-labelledby/describedby.
  */
 interface PopoverCtx {
   open: boolean;
@@ -67,7 +58,7 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
       [ref]
     );
 
-    // 바깥 클릭으로 닫기 (select.tsx 와 동일 패턴)
+    // 바깥 클릭으로 닫기
     React.useEffect(() => {
       if (!value) return;
       const onPointerDown = (e: MouseEvent) => {
@@ -84,7 +75,7 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
         <div
           ref={mergeRef}
           className={cn("relative inline-block", className)}
-          data-node-id="7751:2411"
+          data-node-id="1953:17325"
           {...props}
         >
           {children}
@@ -95,8 +86,12 @@ const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
 );
 Popover.displayName = "Popover";
 
-const PopoverTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement>>(
-  ({ onClick, ...props }, ref) => {
+export interface PopoverTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  asChild?: boolean;
+}
+
+const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverTriggerProps>(
+  ({ asChild, onClick, children, ...props }, ref) => {
     const { open, setOpen, panelId, triggerRef } = usePopover();
     const mergeRef = React.useCallback(
       (node: HTMLButtonElement | null) => {
@@ -106,6 +101,26 @@ const PopoverTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttri
       },
       [ref, triggerRef]
     );
+
+    const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+      setOpen(!open);
+      onClick?.(e);
+    };
+
+    if (asChild && React.isValidElement(children)) {
+      const child = children as React.ReactElement<any>;
+      return React.cloneElement(child, {
+        ref: mergeRef,
+        "aria-haspopup": "dialog",
+        "aria-expanded": open,
+        "aria-controls": open ? panelId : undefined,
+        onClick: (e: React.MouseEvent<HTMLButtonElement>) => {
+          child.props?.onClick?.(e);
+          handleClick(e);
+        },
+      });
+    }
+
     return (
       <button
         ref={mergeRef}
@@ -113,12 +128,11 @@ const PopoverTrigger = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttri
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        onClick={(e) => {
-          setOpen(!open);
-          onClick?.(e);
-        }}
+        onClick={handleClick}
         {...props}
-      />
+      >
+        {children}
+      </button>
     );
   }
 );
@@ -172,12 +186,13 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             e.stopPropagation();
-            setOpen(false); // 포커스 복원은 useFocusTrap cleanup 이 수행
+            setOpen(false);
           }
           onKeyDown?.(e);
         }}
         className={cn(
-          "absolute top-full z-50 mt-2 flex w-80 flex-col gap-3 rounded-radius border border-border/50 bg-popover p-4 shadow-overlay outline-none",
+          "absolute top-full z-50 mt-2 flex w-80 flex-col gap-3 rounded-[14px] border border-border bg-popover p-4 shadow-lg outline-none",
+          "transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
           align === "start" && "left-0",
           align === "center" && "left-1/2 -translate-x-1/2",
           align === "end" && "right-0",

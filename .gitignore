@@ -3,6 +3,9 @@ dist/
 dist-ssr/
 *.local
 
+# typescript build info
+*.tsbuildinfo
+
 # playwright (스냅샷 baseline 은 tests/**-snapshots/ 에 커밋, 결과물은 제외)
 /test-results/
 /playwright-report/
@@ -38,5 +41,5 @@ Thumbs.db
 # npm pack 산출물
 *.tgz
 
-# npm auth token (���� Ŀ�� ����)
+# npm auth token (인증 토큰 커밋 금지)
 .npmrc

@@ -7,15 +7,19 @@ import {
   DialogDescription,
   DialogFooter,
 } from "./dialog";
-import { Button } from "./button";
+import { ActionButton } from "./action-button";
 import { useControllableOpen } from "./overlay";
+import { AlertTriangleIcon } from "./icons";
+import { cn } from "../../lib/utils";
 
 /**
- * AlertDialog — Figma "BO UI Kit" AlertDialog(node 5655:5142). 확인이 필요한 모달.
+ * P.V UI Kit AlertDialog — Figma Node 1953:32398 (Page 1953:9001 "Alert Dialog •")
  *
- * Dialog 프리미티브 재사용 + role=alertdialog + 바깥클릭/X 비활성(명시적 선택 필요).
- * 취소/실행 버튼. `destructive` 시 실행 버튼이 빨간(destructive) Button. 제어/비제어(open).
- * `className` 은 패널(DialogContent)에 병합되고 ref 도 패널로 전달된다.
+ * - SEED 규격: ActionButton 및 햅틱 인터랙션 연동
+ * - Figma 스펙:
+ *   - Variant: Regular / Destructive
+ *   - Size: Small / Regular
+ *   - Show decorative icon: 경고/주의 아이콘 지원
  */
 export interface AlertDialogProps {
   open?: boolean;
@@ -28,6 +32,9 @@ export interface AlertDialogProps {
   onAction?: () => void;
   onCancel?: () => void;
   destructive?: boolean;
+  /** 상단 장식 아이콘 표시 여부 (기본값: false, destructive일 때 기본 AlertTriangle) */
+  showIcon?: boolean;
+  icon?: React.ReactNode;
   /** 패널(DialogContent)에 병합되는 클래스 */
   className?: string;
   children?: React.ReactNode;
@@ -45,31 +52,52 @@ const AlertDialog = React.forwardRef<HTMLDivElement, AlertDialogProps>(
       actionText = "확인",
       onAction,
       onCancel,
-      destructive,
+      destructive = false,
+      showIcon = false,
+      icon,
       className,
       children,
     },
     ref
   ) => {
     const [o, setO] = useControllableOpen(open, defaultOpen, onOpenChange);
+
+    const defaultIcon = destructive ? (
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-destructive/10 text-destructive mb-2">
+        <AlertTriangleIcon size={20} />
+      </span>
+    ) : null;
+
     return (
       <Dialog open={o} onOpenChange={setO} role="alertdialog" dismissable={false}>
-        <DialogContent ref={ref} showClose={false} className={className}>
-          <DialogHeader>
+        <DialogContent ref={ref} showClose={false} className={cn("max-w-[400px]", className)}>
+          <DialogHeader className="items-start">
+            {(showIcon || destructive) && (icon ?? defaultIcon)}
             <DialogTitle>{title}</DialogTitle>
             {description != null && <DialogDescription>{description}</DialogDescription>}
             {children}
           </DialogHeader>
-          <DialogFooter>
-            <Button variant="secondary" onClick={() => { onCancel?.(); setO(false); }}>
+          <DialogFooter className="gap-2">
+            <ActionButton
+              variant="neutralWeak"
+              size="small"
+              onClick={() => {
+                onCancel?.();
+                setO(false);
+              }}
+            >
               {cancelText}
-            </Button>
-            <Button
-              variant={destructive ? "destructive" : "default"}
-              onClick={() => { onAction?.(); setO(false); }}
+            </ActionButton>
+            <ActionButton
+              variant={destructive ? "criticalSolid" : "brandSolid"}
+              size="small"
+              onClick={() => {
+                onAction?.();
+                setO(false);
+              }}
             >
               {actionText}
-            </Button>
+            </ActionButton>
           </DialogFooter>
         </DialogContent>
       </Dialog>

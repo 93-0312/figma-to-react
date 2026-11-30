@@ -34,7 +34,7 @@ const FLAT: ComboBoxOption[] = [
 
 export const comboboxStory: Story = {
   name: "ComboBox",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7758-403",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-13582",
   controls: [
     { type: "select", name: "value", label: "value", options: ["", "apple", "banana", "cherry", "carrot", "onion", "spinach"], default: "banana" },
     { type: "select", name: "inputSize", label: "size", options: ["sm", "md", "lg"], default: "md" },

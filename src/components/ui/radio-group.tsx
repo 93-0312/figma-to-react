@@ -2,13 +2,14 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 
 /**
- * RadioGroup / RadioGroupItem — Figma "BO UI Kit" Radio Group(node 7669:1454).
+ * RadioGroup / RadioGroupItem — P.V UI Kit Radio (Node 1953:15087) & Rich Radio Container (Node 1953:15215).
  *
- * 단일 선택(라디오). 항목 = 라디오 원 + 제목(text-base) + 설명(text-xs muted).
- * 라디오 원: 미선택=bg-background+border-input+shadow / 선택=bg-primary + 흰 점(6px)
- * (Figma Selected=True Container: VariableID:5632:2338, ring/primary #2b7fff — 2026-07 갱신,
- * 이전엔 foreground/검정으로 문서화돼 있었으나 실제 바인딩은 primary 파랑).
- * `cardStyle` 시 항목을 테두리 카드로 감쌈. 숨긴 네이티브 `<input type=radio>` 로 접근성 확보.
+ * SEED Design 인터랙션:
+ * - 중심 도트 스프링 스케일 애니메이션 (scale-0 → scale-100, 150ms cubic-bezier(0.2, 0, 0, 1))
+ * - 액티브 햅틱 피드백 (active:scale-[0.92])
+ * - P.V UI Kit 규격: 16×16px 원형, 6px 도트, primary(#1e3a8a/#3b82f6) 테두리 및 배경
+ * - Rich Radio Container: cardStyle 옵션 시 카드형 선택 박스 및 하이라이트 배경
+ * - 완전한 웹 접근성 (WAI-ARIA radiogroup/radio 역할, 키보드 탐색 및 포커스 링)
  */
 interface RadioGroupContextValue {
   value?: string;
@@ -21,10 +22,15 @@ const RadioGroupContext = React.createContext<RadioGroupContextValue | null>(nul
 let radioGroupId = 0;
 
 export interface RadioGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
+  /** 선택된 값 (제어) */
   value?: string;
+  /** 초기 선택값 (비제어) */
   defaultValue?: string;
+  /** 값 변경 핸들러 */
   onValueChange?: (value: string) => void;
+  /** 그룹 name (생략 시 자동 생성) */
   name?: string;
+  /** 전체 비활성화 */
   disabled?: boolean;
 }
 
@@ -34,6 +40,7 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
     const [internal, setInternal] = React.useState(defaultValue);
     const current = isControlled ? value : internal;
     const autoName = React.useMemo(() => name ?? `radio-group-${++radioGroupId}`, [name]);
+
     return (
       <RadioGroupContext.Provider
         value={{
@@ -49,8 +56,8 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
         <div
           ref={ref}
           role="radiogroup"
-          data-node-id="7669:1454"
-          className={cn("flex flex-col gap-3", className)}
+          data-node-id="1953:15087"
+          className={cn("flex flex-col gap-2.5", className)}
           {...props}
         >
           {children}
@@ -64,26 +71,56 @@ RadioGroup.displayName = "RadioGroup";
 export interface RadioGroupItemProps
   extends Omit<React.LabelHTMLAttributes<HTMLLabelElement>, "title"> {
   value: string;
+  /** 항목 제목/라벨 */
   title?: React.ReactNode;
+  /** 보조 설명 */
   description?: React.ReactNode;
+  /** 우측 또는 라벨 옆 뱃지 */
+  badge?: React.ReactNode;
+  /** 비활성화 여부 */
   disabled?: boolean;
-  /** 테두리 카드로 감쌈 */
+  /** 에러 상태 */
+  error?: boolean;
+  /** Rich Radio 카드 스타일 */
   cardStyle?: boolean;
 }
 
 const RadioGroupItem = React.forwardRef<HTMLLabelElement, RadioGroupItemProps>(
-  ({ className, value, title, description, disabled, cardStyle, children, ...props }, ref) => {
+  (
+    {
+      className,
+      value,
+      title,
+      description,
+      badge,
+      disabled,
+      error,
+      cardStyle,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const ctx = React.useContext(RadioGroupContext);
     if (!ctx) throw new Error("RadioGroupItem must be used within RadioGroup");
+
     const isDisabled = disabled || ctx.disabled;
     const checked = ctx.value === value;
+
     return (
       <label
         ref={ref}
         className={cn(
-          "flex items-start gap-2",
-          cardStyle && "rounded-radius border border-border p-3",
-          isDisabled ? "cursor-not-allowed opacity-[0.64]" : "cursor-pointer",
+          "group relative flex items-start gap-3 select-none transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+          cardStyle
+            ? cn(
+                "rounded-lg border p-4",
+                checked
+                  ? "border-primary bg-primary/[0.03] dark:bg-primary/[0.06] shadow-sm"
+                  : "border-border hover:border-neutral-400 dark:hover:border-neutral-600 bg-background"
+              )
+            : "py-1",
+          isDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer",
           className
         )}
         {...props}
@@ -97,22 +134,47 @@ const RadioGroupItem = React.forwardRef<HTMLLabelElement, RadioGroupItemProps>(
           onChange={() => ctx.onValueChange?.(value)}
           className="peer sr-only"
         />
+
+        {/* 라디오 원형 인디케이터 (16×16, 6px 도트) */}
         <span
           aria-hidden
           className={cn(
-            "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-radius-full border shadow-xs transition-colors",
-            "peer-focus-visible:ring-[3px] peer-focus-visible:ring-offset-0 peer-focus-visible:ring-disabled/[0.07]",
-            checked ? "border-primary bg-primary" : "border-input bg-background"
+            "relative mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border shadow-xs",
+            "transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)] will-change-transform",
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-primary/20 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background",
+            !isDisabled && "group-active:scale-[0.92]",
+            error
+              ? "border-destructive ring-destructive/20"
+              : checked
+              ? "border-primary bg-primary text-primary-foreground"
+              : "border-neutral-300 dark:border-neutral-700 bg-background group-hover:border-neutral-400 dark:group-hover:border-neutral-500"
           )}
         >
-          {checked && <span className="size-1.5 rounded-radius-full bg-card" />}
+          {/* 스프링 스케일 도트 */}
+          <span
+            className={cn(
+              "size-1.5 rounded-full bg-white dark:bg-neutral-900 transition-transform duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+              checked ? "scale-100" : "scale-0"
+            )}
+          />
         </span>
-        {(title != null || description != null || children != null) && (
-          <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-            {title != null && <span className="text-base leading-6 text-foreground">{title}</span>}
+
+        {/* 본문 텍스트 및 슬롯 */}
+        {(title != null || description != null || badge != null || children != null) && (
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="flex items-center justify-between gap-2">
+              {title != null && (
+                <span className="text-sm font-medium leading-5 text-foreground">
+                  {title}
+                </span>
+              )}
+              {badge && <span className="shrink-0">{badge}</span>}
+            </span>
             {children}
             {description != null && (
-              <span className="text-xs leading-[14px] tracking-[0.12px] text-muted-foreground">{description}</span>
+              <span className="text-xs leading-normal text-muted-foreground">
+                {description}
+              </span>
             )}
           </span>
         )}

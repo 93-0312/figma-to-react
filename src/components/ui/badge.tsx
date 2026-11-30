@@ -1,64 +1,105 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { SpinnerIcon } from "./icons";
 
 /**
- * Badge — Figma "BO UI Kit" Badge(node 9929:48567). 상태/카테고리 라벨.
+ * Badge — P.V UI Kit Badge (Node 1953:31170, Page 1953:9003).
  *
- * Figma 변형: Color(blue/red/orange/green/neutral…) × Type(Fill/Tinted) × Disabled.
- *  - Fill  : 단색 채움(상태색) + 흰 텍스트
- *  - Tinted: 상태색 @8% 배경 + 상태색-foreground 텍스트
- * 색은 상태 토큰으로 매핑: blue→info(=primary), red→destructive, orange→warning,
- * green→success, neutral→foreground. (Figma static/secondary(dark) 변형은 미구현.)
- *
- * NOTE(2026-07-13 sync 보류, 2026-07-14 재확인에도 동일 상태): Figma의 `Color=neutral` Fill/Tinted 가
- * 모두 동일한 새 값(#eff2f7, VariableID:5632:2342=accent 로 재바인딩)으로 수렴했고 Text 는 어둡게(#212226)
- * 바뀌었는데 Icon/RightIcon 은 흰색(#ffffff)으로 남아 있어(밝은 배경 위 흰 아이콘 = 대비 깨짐)
- * Figma 파일이 편집 중(WIP)인 것으로 보인다. Fill 과 Tinted 가 픽셀 단위로 동일해지는 것도
- * 부자연스럽다 — 이번 sync 에서는 반영하지 않고 보류. 다음 sync 때 재확인 필요.
+ * P.V UI Kit 공식 스펙:
+ * - 5종 Variant: Primary / Secondary / Outline / Ghost / Destructive
+ * - Left Icon, Right Icon, Spinner 로딩 슬롯
+ * - 20px 컴팩트 알약(pill) 규격 및 SEED 마이크로 인터랙션 (클릭 시 햅틱 피드백 active:scale-95)
  */
 const badgeVariants = cva(
-  "inline-flex h-5 items-center justify-center gap-1 rounded-radius-full px-2 py-0.5 text-xs font-medium leading-[14px] tracking-[0.12px] whitespace-nowrap",
+  "inline-flex items-center justify-center gap-1 rounded-full font-medium whitespace-nowrap select-none " +
+    "transition-[color,background-color,border-color,box-shadow,transform] duration-150 ease-[cubic-bezier(0.2,0,0,1)] " +
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
   {
     variants: {
-      color: {
-        info: "",
-        success: "",
-        warning: "",
-        destructive: "",
-        neutral: "",
+      variant: {
+        primary: "bg-primary text-primary-foreground border-transparent shadow-xs hover:bg-primary/90",
+        secondary: "bg-secondary text-secondary-foreground border-transparent hover:bg-neutral-200 dark:hover:bg-neutral-700",
+        outline: "border border-border bg-background text-foreground hover:bg-secondary/60",
+        ghost: "bg-transparent text-foreground hover:bg-secondary/80",
+        destructive: "bg-destructive/10 text-destructive border border-destructive/20 hover:bg-destructive/20",
       },
-      variant: { fill: "", tinted: "" },
+      size: {
+        sm: "h-[18px] px-1.5 text-[11px] leading-none",
+        default: "h-5 px-2 py-0.5 text-xs leading-[14px]",
+        lg: "h-6 px-2.5 text-xs leading-[14px]",
+      },
     },
-    compoundVariants: [
-      { variant: "fill", color: "info", class: "bg-info text-primary-foreground" },
-      { variant: "fill", color: "success", class: "bg-success text-primary-foreground" },
-      { variant: "fill", color: "warning", class: "bg-warning text-primary-foreground" },
-      { variant: "fill", color: "destructive", class: "bg-destructive text-primary-foreground" },
-      { variant: "fill", color: "neutral", class: "bg-foreground text-background" },
-      { variant: "tinted", color: "info", class: "bg-info/[0.08] text-info-foreground" },
-      { variant: "tinted", color: "success", class: "bg-success/[0.08] text-success-foreground" },
-      { variant: "tinted", color: "warning", class: "bg-warning/[0.08] text-warning-foreground" },
-      { variant: "tinted", color: "destructive", class: "bg-destructive/[0.08] text-destructive-foreground" },
-      { variant: "tinted", color: "neutral", class: "bg-foreground/[0.08] text-foreground" },
-    ],
-    defaultVariants: { color: "neutral", variant: "fill" },
+    defaultVariants: {
+      variant: "secondary",
+      size: "default",
+    },
   }
 );
 
 export interface BadgeProps
-  extends Omit<React.HTMLAttributes<HTMLSpanElement>, "color">,
-    VariantProps<typeof badgeVariants> {}
+  extends React.HTMLAttributes<HTMLSpanElement>,
+    Omit<VariantProps<typeof badgeVariants>, "variant"> {
+  /** P.V UI Kit 5종 변형 */
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "destructive";
+  /** 레거시 호환용 컬러 속성 (생략 가능) */
+  color?: "info" | "neutral" | "destructive" | "success" | "warning";
+  /** 좌측 아이콘 슬롯 */
+  leftIcon?: React.ReactNode;
+  /** 우측 아이콘 슬롯 */
+  rightIcon?: React.ReactNode;
+  /** 로딩 스피너 표시 여부 */
+  loading?: boolean;
+}
 
 const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ className, color, variant, ...props }, ref) => (
-    <span
-      ref={ref}
-      data-node-id="9929:48567"
-      className={cn(badgeVariants({ color, variant }), className)}
-      {...props}
-    />
-  )
+  (
+    {
+      className,
+      variant,
+      color,
+      size = "default",
+      leftIcon,
+      rightIcon,
+      loading = false,
+      children,
+      onClick,
+      ...props
+    },
+    ref
+  ) => {
+    // 레거시 color 속성을 P.V UI Kit variant로 호환 매핑
+    let resolvedVariant: "primary" | "secondary" | "outline" | "ghost" | "destructive" = variant ?? "secondary";
+    if (!variant && color) {
+      if (color === "info") resolvedVariant = "primary";
+      else if (color === "destructive") resolvedVariant = "destructive";
+      else resolvedVariant = "secondary";
+    }
+
+    const isClickable = Boolean(onClick);
+
+    return (
+      <span
+        ref={ref}
+        data-node-id="1953:31170"
+        className={cn(
+          badgeVariants({ variant: resolvedVariant, size }),
+          isClickable && "cursor-pointer active:scale-95",
+          className
+        )}
+        onClick={onClick}
+        {...props}
+      >
+        {loading ? (
+          <SpinnerIcon className="size-3 animate-spin shrink-0" />
+        ) : (
+          leftIcon && <span className="inline-flex shrink-0 [&>svg]:size-3">{leftIcon}</span>
+        )}
+        <span>{children}</span>
+        {rightIcon && <span className="inline-flex shrink-0 [&>svg]:size-3">{rightIcon}</span>}
+      </span>
+    );
+  }
 );
 Badge.displayName = "Badge";
 

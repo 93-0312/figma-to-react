@@ -1,29 +1,36 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { UserIcon } from "./icons";
 
 /**
- * Avatar — Figma "BO UI Kit" Avatar(node 1696:153). 이미지 + 폴백(이니셜).
+ * Avatar — P.V UI Kit Avatar (Node 1953:32193 & 1953:32090, Page 1953:9002).
  *
- * Figma 변형: Circular(True/False) → `shape` circle/square, Size 24/28/32/36/40/48 → `size`.
- * 폴백 배경=Figma VariableID:5632:2342(#eff2f7, 2026-07-14 갱신)=프로젝트 `accent`, 텍스트=muted-foreground, medium.
- * `ring`(2px background 색 테두리)은 AvatarGroup 겹침 분리용. 이미지 로드 실패 시 폴백 표시.
+ * P.V UI Kit 스펙:
+ * - 3가지 기본 규격: Small (24×24) / Default (32×32) / Large (40×40) 및 확장 규격 지원
+ * - 이미지 로드 실패 시 이니셜 또는 공식 UserIcon 폴백
+ * - Status Badge: Online / Busy / Offline 상태 뱃지 점 지원 (Node 1953:32090)
+ * - Avatar Group 분리용 ring (ring-2 ring-background)
  */
 const avatarVariants = cva(
-  "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-accent font-medium text-muted-foreground",
+  "relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden bg-secondary font-medium text-muted-foreground",
   {
     variants: {
       size: {
         xs: "size-6 text-xs",
-        sm: "size-7 text-xs",
+        sm: "size-6 text-xs",
+        default: "size-8 text-sm",
         md: "size-8 text-sm",
-        lg: "size-9 text-sm",
-        xl: "size-10 text-base",
-        "2xl": "size-12 text-base",
+        lg: "size-10 text-base",
+        xl: "size-12 text-lg",
+        "2xl": "size-14 text-xl",
       },
-      shape: { circle: "rounded-radius-full", square: "rounded-radius" },
+      shape: {
+        circle: "rounded-full",
+        square: "rounded-[10px]",
+      },
     },
-    defaultVariants: { size: "md", shape: "circle" },
+    defaultVariants: { size: "default", shape: "circle" },
   }
 );
 
@@ -32,36 +39,60 @@ export interface AvatarProps
     VariantProps<typeof avatarVariants> {
   src?: string;
   alt?: string;
-  /** 이미지 없음/로드 실패 시 표시할 이니셜 등 */
+  /** 이미지 로드 실패 시 표시할 이니셜 또는 요소 */
   fallback?: React.ReactNode;
-  /** 2px background 색 테두리(그룹 겹침 분리용) */
+  /** 그룹 겹침 분리용 2px 링 */
   ring?: boolean;
+  /** 온라인/오프라인 상태 표시 (Node 1953:32090) */
+  status?: "online" | "busy" | "offline";
 }
 
+const statusColors = {
+  online: "bg-success",
+  busy: "bg-destructive",
+  offline: "bg-neutral-400 dark:bg-neutral-600",
+};
+
 const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, size, shape, src, alt, fallback, ring, ...props }, ref) => {
+  ({ className, size = "default", shape = "circle", src, alt, fallback, ring, status, ...props }, ref) => {
     const [errored, setErrored] = React.useState(false);
     const showImage = src && !errored;
+
     return (
-      <div
-        ref={ref}
-        data-node-id="1696:153"
-        className={cn(
-          avatarVariants({ size, shape }),
-          ring && "ring-2 ring-background",
-          className
-        )}
-        {...props}
-      >
-        {showImage ? (
-          <img
-            src={src}
-            alt={alt}
-            className="size-full object-cover"
-            onError={() => setErrored(true)}
+      <div className="relative inline-flex">
+        <div
+          ref={ref}
+          data-node-id="1953:32193"
+          className={cn(
+            avatarVariants({ size, shape }),
+            ring && "ring-2 ring-background",
+            className
+          )}
+          {...props}
+        >
+          {showImage ? (
+            <img
+              src={src}
+              alt={alt}
+              className="size-full object-cover"
+              onError={() => setErrored(true)}
+            />
+          ) : fallback ? (
+            <span className="font-semibold leading-none">{fallback}</span>
+          ) : (
+            <UserIcon className="size-1/2 text-muted-foreground/80" />
+          )}
+        </div>
+
+        {status && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute bottom-0 right-0 rounded-full ring-2 ring-background",
+              statusColors[status],
+              size === "xs" || size === "sm" ? "size-1.5" : size === "xl" || size === "2xl" ? "size-3.5" : size === "lg" ? "size-3" : "size-2.5"
+            )}
           />
-        ) : (
-          <span>{fallback}</span>
         )}
       </div>
     );

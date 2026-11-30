@@ -3,7 +3,7 @@ import type { Story } from "../playground/types";
 
 export const compactPaginationStory: Story = {
   name: "Compact Pagination",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=9705-87310",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-17986",
   controls: [
     {
       type: "select",
@@ -26,7 +26,7 @@ export const compactPaginationStory: Story = {
     <div
       className={
         Boolean(args.ambient)
-          ? "rounded-radius-xl bg-gradient-to-br from-primary/40 via-warning/30 to-destructive/30 p-10"
+          ? "rounded-[14px] bg-gradient-to-br from-primary/40 via-warning/30 to-destructive/30 p-10"
           : "p-10"
       }
     >
@@ -48,7 +48,7 @@ export const compactPaginationStory: Story = {
  */
 function CompactPaginationGallery() {
   const counts = [2, 3, 4, 5] as const;
-  const sixPlusPages = [1, 2, 4, 7, 8]; // count=8 에서 첫/둘째/중간/끝-1/끝 → Figma 6+ 5변형 재현
+  const sixPlusPages = [1, 2, 4, 7, 8];
 
   const matrix = (ambient: boolean, timeBased: boolean) => (
     <div className="flex flex-col items-start gap-2">
@@ -95,13 +95,13 @@ function CompactPaginationGallery() {
         <span className="text-xs font-medium text-foreground">
           Ambient=True (blur 배경 확인용 그라데이션 위) · Time-based=False
         </span>
-        <div className="rounded-radius-xl bg-gradient-to-br from-primary/40 via-warning/30 to-destructive/30 p-6">
+        <div className="rounded-[14px] bg-gradient-to-br from-primary/40 via-warning/30 to-destructive/30 p-6">
           {matrix(true, false)}
         </div>
       </section>
       <section className="flex flex-col gap-2">
         <span className="text-xs font-medium text-foreground">Ambient=True · Time-based=True</span>
-        <div className="rounded-radius-xl bg-gradient-to-br from-success/40 via-primary/30 to-warning/30 p-6">
+        <div className="rounded-[14px] bg-gradient-to-br from-success/40 via-primary/30 to-warning/30 p-6">
           {matrix(true, true)}
         </div>
       </section>

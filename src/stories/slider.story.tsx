@@ -6,7 +6,7 @@ const PERCENTAGES = ["0", "10", "20", "30", "40", "50", "60", "70", "80", "90", 
 
 export const sliderStory: Story = {
   name: "Slider",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7706-12",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-14453",
   controls: [
     { type: "select", name: "value", label: "value (%)", options: PERCENTAGES, default: "50" },
     { type: "boolean", name: "labelTop", label: "LabelTop", default: true },
@@ -15,7 +15,7 @@ export const sliderStory: Story = {
     { type: "boolean", name: "disabled", label: "disabled", default: false },
   ],
   render: (args, setArg) => (
-    <div className="w-[256px]">
+    <div className="w-[280px]">
       <Slider
         value={Number(args.value ?? "50")}
         onValueChange={(v) => setArg("value", String(Math.round(v / 10) * 10))}
@@ -36,9 +36,9 @@ function SliderGallery() {
       {/* Slider 세트: LabelTop × ShowLabelRow 2^2 매트릭스 */}
       <div className="flex flex-col gap-4">
         <span className="text-xs text-muted-foreground">
-          LabelTop × ShowLabelRow (Figma Slider 세트)
+          LabelTop × ShowLabelRow (P.V UI Kit Slider)
         </span>
-        <div className="grid max-w-[560px] grid-cols-2 gap-6">
+        <div className="grid max-w-[580px] grid-cols-2 gap-6">
           {([
             { label: "LabelTop=True · ShowLabelRow=True", props: { labelTop: true, showLabelRow: true } },
             { label: "LabelTop=False · ShowLabelRow=True", props: { labelTop: false, showLabelRow: true } },
@@ -54,14 +54,14 @@ function SliderGallery() {
       </div>
       {/* .SliderBar Percentage 0~100 전체 variant */}
       <div className="flex max-w-[280px] flex-col gap-3">
-        <span className="text-xs text-muted-foreground">.SliderBar Percentage 0–100</span>
+        <span className="text-xs text-muted-foreground">Slider Percentage 0–100</span>
         {PERCENTAGES.map((p) => (
           <Slider key={p} defaultValue={Number(p)} showLabelRow={false} aria-label={`${p}%`} />
         ))}
       </div>
-      {/* disabled — Figma 미정의(디자인 시스템 관례 opacity 64%) */}
+      {/* disabled */}
       <div className="flex max-w-[280px] flex-col gap-1.5">
-        <span className="text-xs text-muted-foreground">Disabled (Figma 미정의 — 관례)</span>
+        <span className="text-xs text-muted-foreground">Disabled</span>
         <Slider defaultValue={30} disabled />
       </div>
     </div>

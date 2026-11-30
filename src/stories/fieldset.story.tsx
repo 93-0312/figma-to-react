@@ -5,7 +5,7 @@ import type { Story } from "../playground/types";
 
 export const fieldsetStory: Story = {
   name: "Fieldset",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7759-1108",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-20650",
   controls: [
     { type: "text", name: "legend", label: "legend (title)", default: "Title" },
     { type: "boolean", name: "required", label: "첫 필드 required", default: true },
@@ -29,7 +29,6 @@ export const fieldsetStory: Story = {
 function FieldsetGallery() {
   return (
     <div className="flex flex-wrap items-start gap-10">
-      {/* Figma 예시 그대로: Title + Field(Description/required) ×2 */}
       <div className="w-[256px]">
         <Fieldset>
           <FieldsetLegend>Title</FieldsetLegend>
@@ -42,7 +41,6 @@ function FieldsetGallery() {
         </Fieldset>
       </div>
 
-      {/* 에러/값 조합 */}
       <div className="w-[256px]">
         <Fieldset>
           <FieldsetLegend>Payment</FieldsetLegend>

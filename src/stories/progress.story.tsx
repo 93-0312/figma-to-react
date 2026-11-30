@@ -3,7 +3,7 @@ import type { Story } from "../playground/types";
 
 export const progressStory: Story = {
   name: "Progress",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7673-96",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-17809",
   controls: [
     { type: "text", name: "value", label: "value (0~100)", default: "50" },
     { type: "text", name: "label", label: "label", default: "Label" },
@@ -20,7 +20,7 @@ export const progressStory: Story = {
     const v = Number(args.value);
     const vl = String(args.valueLabel);
     return (
-      <div className="w-[256px]">
+      <div className="w-[280px]">
         <Progress
           value={Number.isFinite(v) ? v : 0}
           label={String(args.label)}
@@ -36,10 +36,10 @@ export const progressStory: Story = {
 
 function ProgressGallery() {
   return (
-    <div className="flex max-w-[256px] flex-col gap-6">
+    <div className="flex max-w-[280px] flex-col gap-6">
       <Progress value={0} label="0%" />
       <Progress value={25} label="업로드" valueLabel="25%" />
-      <Progress value={50} label="Label" />
+      <Progress value={50} label="진행 중" />
       <Progress value={75} label="설치" valueLabel="75%" />
       <Progress value={100} label="완료" />
       <Progress value={60} label="라벨행 없음" showLabelRow={false} />

@@ -7,7 +7,7 @@ const SIZES: NonNullable<LoaderProps["size"]>[] = ["md", "lg"];
 
 export const loaderStory: Story = {
   name: "Loader",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=9942-43552",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-14612",
   controls: [
     { type: "select", name: "size", label: "size", options: SIZES, default: "md" },
     { type: "boolean", name: "determinate", label: "determinate", default: false },
@@ -29,7 +29,6 @@ export const loaderStory: Story = {
 function LoaderGallery() {
   return (
     <div className="flex flex-col gap-8 text-foreground">
-      {/* 2^2 variant 매트릭스 (Figma 세트와 동일 — determinate 도안은 75%) */}
       <div className="flex items-end gap-8">
         <Labeled label="indeterminate md">
           <Loader size="md" />
@@ -44,7 +43,6 @@ function LoaderGallery() {
           <Loader size="lg" determinate value={75} />
         </Labeled>
       </div>
-      {/* determinate 값 스윕 (0/25/50/75/100 엣지 포함) */}
       <div className="flex items-end gap-6">
         {[0, 25, 50, 75, 100].map((v) => (
           <Labeled key={v} label={`${v}%`}>
@@ -59,7 +57,6 @@ function LoaderGallery() {
           </Labeled>
         ))}
       </div>
-      {/* 색 상속 (currentColor) */}
       <div className="flex items-end gap-6">
         <Loader className="text-primary" />
         <Loader className="text-destructive" determinate value={60} />

@@ -2,29 +2,16 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 
 /**
- * Progress — Figma "BO UI Kit" Progress 컴포넌트(node 7673:96). 진행 상태 막대.
+ * Progress — P.V UI Kit Progress 컴포넌트 (Page 1953:9023, Node 1953:17809).
+ * 진행 상태 막대.
  *
- * Meter(7664:31)와 구분: Meter 는 "정적 측정값"(role="meter", h-2 각진 트랙, destructive
- * 인디케이터)이고, Progress 는 "진행 중인 작업"(role="progressbar", h-1.5 rounded-full 트랙,
- * primary 인디케이터, 라벨 12px)을 나타낸다.
- *
- * 구조(Figma): [LabelRow: Label(12px/16 w500) ↔ "X%" (space-between)] + [.ProgressBar:
- * ProgressTrack(bg accent, radius full) + Indicator(bg primary)] 세로 gap 8.
- *
- * Figma 프로퍼티 → prop 매핑:
- * - `ShowLabelRow#7673:0`(BOOLEAN) → `showLabelRow`
- * - `ShowSecondaryLabel#7673:1`(BOOLEAN) → `showSecondaryLabel`
- * - ProgressBar `Percentage`(=50 기본) → `value` (기본 50)
- *
- * 상태 진리표:
- * | showLabelRow | showSecondaryLabel | 렌더 |
- * |---|---|---|
- * | true  | true  | 좌 라벨 + 우 % 라벨 + 트랙 |
- * | true  | false | 좌 라벨만 + 트랙 |
- * | false | *     | 트랙만 (라벨 행 전체 숨김) |
+ * 구조:
+ *  - [LabelRow: Label (14px Pretendard medium) ↔ "X%" (space-between)]
+ *  - [ProgressBar: Track (h-1.5 / 6px, rounded-full, bg-secondary) + Indicator (bg-primary)]
+ *  - SEED 인터랙션: 300ms cubic-bezier(0.2, 0, 0, 1) 부드러운 폭 변화
  */
 export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** 진행률 (min~max 범위). 기본 50 (Figma Percentage=50) */
+  /** 진행률 (min~max 범위). 기본 50 */
   value?: number;
   /** 범위 최소 (기본 0) */
   min?: number;
@@ -34,9 +21,9 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   /** 우측 보조 라벨(예: "50%"). 미지정 시 진행 비율을 % 로 자동 표기 */
   valueLabel?: string;
-  /** 라벨 행 표시 여부 (Figma ShowLabelRow) */
+  /** 라벨 행 표시 여부 */
   showLabelRow?: boolean;
-  /** 우측 보조 라벨 표시 여부 (Figma ShowSecondaryLabel) */
+  /** 우측 보조 라벨 표시 여부 */
   showSecondaryLabel?: boolean;
 }
 
@@ -66,29 +53,29 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
         aria-valuemax={max}
         aria-label={label}
         className={cn("flex w-full flex-col gap-2", className)}
-        data-node-id="7673:96"
+        data-node-id="1953:17809"
         {...props}
       >
         {showLabelRow ? (
           <div className="flex items-center justify-between">
             {label != null ? (
-              <span className="py-px text-xs font-medium leading-4 text-foreground">
+              <span className="text-sm font-medium leading-5 text-foreground">
                 {label}
               </span>
             ) : null}
             {showSecondaryLabel ? (
-              <span className="py-px text-xs font-medium leading-4 text-foreground">
+              <span className="text-sm font-medium leading-5 text-muted-foreground">
                 {valueLabel ?? `${Math.round(pct)}%`}
               </span>
             ) : null}
           </div>
         ) : null}
         <div
-          className="relative h-1.5 w-full overflow-hidden rounded-radius-full bg-accent"
-          data-node-id="7669:1682"
+          className="relative h-1.5 w-full overflow-hidden rounded-full bg-secondary"
+          data-node-id="1953:17811"
         >
           <div
-            className="absolute inset-y-0 left-0 bg-primary transition-[width]"
+            className="h-full rounded-full bg-primary transition-[width] duration-300 ease-[cubic-bezier(0.2,0,0,1)]"
             style={{ width: `${pct}%` }}
           />
         </div>

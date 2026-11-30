@@ -1,76 +1,76 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { CloseIcon } from "./icons";
 
 /**
- * Input — Figma "BO UI Kit" Input 컴포넌트(node 7745:699)를 옮긴 슬롯형 입력.
+ * P.V UI Kit Input — SEED Design 아키텍처 & 인터랙션 규격 적용
  *
- * 구조: 테두리 컨테이너 + [leftIcon][prefix][native input][suffix][rightIcon].
- * 상태(Figma Type 변형):
- *  - Default : border input-border
- *  - Error   : border destructive(#fb2c36 빨강)   → `invalid` prop
- *  - Disabled: 컨테이너 opacity 64%               → input `disabled`
- *  - Focus   : 테두리가 primary/ring 색(#2b7fff)으로 바뀌고 3px 파란 글로우 링
- *              (Figma Focus 노드 7745:700 — 본 테두리 stroke 와 별도 "Stroke" 오버레이 프레임이
- *              모두 VariableID:5632:2338(ring/primary) 참조, 오버레이는 3px OUTSIDE stroke ×
- *              노드 opacity 15%). ErrorFocused(8060:3643)는 테두리 destructive + 3px destructive@15% 링
- *              — 동일한 3px/15% 패턴에 색만 다르다.
- *              (2026-07 Figma 갱신: 이전엔 disabled 회색 링이었으나 primary/ring 파랑으로 재바인딩됨.)
- * 사이즈(Figma Size): Small h28 / Default h32 / Large h36.
- *
- * Figma `Fill` variant 은 **배경 채움이 아니다** — Label 텍스트 색만 다르다(2026-08 재확인):
- *    Fill=False → #8d95a2(tertiary-foreground, placeholder) / Fill=True → #212226(foreground, 값 입력됨).
- *    즉 브라우저의 placeholder↔value 전환이 그대로 대응하므로 **별도 prop 이 필요 없다**
- *    (`placeholder:text-tertiary-foreground` + `text-foreground`).
- *
- * ※ 다른 Type 변형의 처리 위치:
- *    - 인라인 Button/Badge/Kbd, InnerLabel → `InputGroup` (input-group.tsx)
- *    - File → `FileInput` (file-input.tsx)
- *    - MultiSelect → **Figma 미완성**. 6개 variant 전부 Default 와 구조·렌더가 동일하고
- *      태그/칩 디자인이 없다. 디자인이 확정되면 그때 추출한다.
- *    - darkBackground → **컴포넌트 상태가 아니다.** 48개 variant 전부에서 `visible:false` 인
- *      디자인 파일 내부 헬퍼(배경 대비 확인용 스와치)라 구현 대상이 아니다.
- *
- * @see https://coss.com/ui/docs/components/input
+ * - Figma Node: 1953:18886 (Page 1953:9018 "Input & Input Group •")
+ * - SEED Interaction:
+ *   - 150ms cubic-bezier(0.2, 0, 0, 1) 부드러운 포커스 트랜지션
+ *   - 선명하고 깔끔한 원터치 클리어 버튼 (active:scale-90 햅틱 피드백)
+ *   - Zero layout shift 슬롯 (Prefix / Suffix / LeftIcon / RightIcon)
+ * - P.V UI Kit 스펙:
+ *   - Sizes: xsmall (28px) / small (32px) / medium (36px) / large (44px)
+ *   - Position: default / left / right / middle (그룹 연결형)
+ *   - State: default / focus / invalid / disabled
+ *   - Icons: P.V 공식 Lucide 아이콘 시스템 연동
  */
-const inputVariants = cva(
-  "flex w-full items-center gap-1 rounded-radius border bg-card text-sm text-foreground shadow-xs transition-colors " +
-    "focus-within:ring-[3px] focus-within:ring-offset-0 " +
-    "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-[0.64]",
+const inputContainerVariants = cva(
+  "group relative flex w-full items-center border bg-card text-foreground shadow-xs " +
+    "transition-[border-color,box-shadow,background-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] " +
+    "focus-within:ring-2 focus-within:ring-offset-0 " +
+    "has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-60 has-[:disabled]:bg-muted/40",
   {
     variants: {
       inputSize: {
-        sm: "h-7 px-1.5",
-        md: "h-8 px-2",
-        lg: "h-9 px-2",
+        xsmall: "h-7 px-2 text-xs gap-1 rounded-radius",
+        small: "h-8 px-2.5 text-xs gap-1.5 rounded-radius",
+        medium: "h-9 px-3 text-sm gap-2 rounded-radius",
+        large: "h-11 px-3.5 text-base gap-2.5 rounded-radius",
+        // 레거시 호환용 alias
+        sm: "h-7 px-2 text-xs gap-1 rounded-radius",
+        md: "h-9 px-3 text-sm gap-2 rounded-radius",
+        lg: "h-11 px-3.5 text-base gap-2.5 rounded-radius",
+      },
+      position: {
+        default: "rounded-radius",
+        left: "rounded-r-none border-r-0",
+        right: "rounded-l-none",
+        middle: "rounded-none border-r-0",
       },
       invalid: {
-        true: "border-destructive focus-within:ring-destructive/[0.15]",
-        false: "border-input focus-within:border-ring focus-within:ring-ring/[0.15]",
+        true: "border-destructive focus-within:border-destructive focus-within:ring-destructive/20",
+        false: "border-input focus-within:border-blue-500 focus-within:ring-blue-500/20",
       },
     },
-    defaultVariants: { inputSize: "md", invalid: false },
+    defaultVariants: {
+      inputSize: "medium",
+      position: "default",
+      invalid: false,
+    },
   }
 );
 
-type SlotProps = {
+export interface InputProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">,
+    VariantProps<typeof inputContainerVariants> {
   /** 좌측 아이콘 */
   leftIcon?: React.ReactNode;
   /** 우측 아이콘 */
   rightIcon?: React.ReactNode;
-  /** 앞 텍스트 (예: https://) */
+  /** 앞 고정 텍스트 (예: https://) */
   prefix?: React.ReactNode;
-  /** 뒤 텍스트 (예: .com) */
+  /** 뒤 고정 텍스트 (예: .com) */
   suffix?: React.ReactNode;
-  /** 에러 상태 (빨간 테두리) */
+  /** 에러 상태 (빨간 테두리 & 글로우 링) */
   invalid?: boolean;
-};
-
-export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "prefix">,
-    Pick<VariantProps<typeof inputVariants>, "inputSize">,
-    SlotProps {
-  /** 컨테이너 클래스(테두리/배경 등) */
+  /** 원클릭 지우기 버튼 활성화 */
+  clearable?: boolean;
+  /** 지우기 버튼 클릭 콜백 */
+  onClear?: () => void;
+  /** 외부 컨테이너 추가 클래스 */
   containerClassName?: string;
 }
 
@@ -79,44 +79,120 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     {
       className,
       containerClassName,
-      inputSize,
+      inputSize = "medium",
+      position = "default",
       invalid = false,
       leftIcon,
       rightIcon,
       prefix,
       suffix,
+      clearable = false,
+      onClear,
       type = "text",
+      value,
+      defaultValue,
+      onChange,
+      disabled,
       ...props
     },
     ref
   ) => {
+    const inputRef = React.useRef<HTMLInputElement | null>(null);
+    const [innerVal, setInnerVal] = React.useState<string>(
+      (value !== undefined ? value : defaultValue ?? "") as string
+    );
+
+    React.useEffect(() => {
+      if (value !== undefined) {
+        setInnerVal(String(value));
+      }
+    }, [value]);
+
+    const handleCombinedRef = (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      if (typeof ref === "function") {
+        ref(node);
+      } else if (ref) {
+        (ref as React.MutableRefObject<HTMLInputElement | null>).current = node;
+      }
+    };
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (value === undefined) {
+        setInnerVal(e.target.value);
+      }
+      onChange?.(e);
+    };
+
+    const handleClear = (e: React.MouseEvent<HTMLButtonElement>) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (inputRef.current) {
+        inputRef.current.value = "";
+      }
+      setInnerVal("");
+      onClear?.();
+      const event = new Event("input", { bubbles: true });
+      inputRef.current?.dispatchEvent(event);
+      inputRef.current?.focus();
+    };
+
+    const hasValue = innerVal.length > 0;
+    const showClear = clearable && hasValue && !disabled;
+
     return (
       <div
-        className={cn(inputVariants({ inputSize, invalid }), containerClassName)}
-        data-node-id="7745:699"
+        className={cn(
+          inputContainerVariants({ inputSize, position, invalid }),
+          containerClassName
+        )}
+        data-node-id="1953:18886"
       >
         {leftIcon ? (
-          <span className="inline-flex shrink-0 opacity-80 [&_svg]:size-4">
+          <span className="inline-flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4">
             {leftIcon}
           </span>
         ) : null}
+
         {prefix != null ? (
-          <span className="shrink-0 text-muted-foreground">{prefix}</span>
+          <span className="shrink-0 select-none text-xs text-muted-foreground font-medium">
+            {prefix}
+          </span>
         ) : null}
+
         <input
-          ref={ref}
+          ref={handleCombinedRef}
           type={type}
+          value={value !== undefined ? value : innerVal}
+          onChange={handleChange}
+          disabled={disabled}
           className={cn(
-            "min-w-0 flex-1 bg-transparent px-1 text-foreground outline-none placeholder:text-tertiary-foreground",
+            "min-w-0 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground/60 disabled:cursor-not-allowed",
             className
           )}
           {...props}
         />
-        {suffix != null ? (
-          <span className="shrink-0 text-muted-foreground">{suffix}</span>
+
+        {showClear ? (
+          <button
+            type="button"
+            tabIndex={-1}
+            onClick={handleClear}
+            aria-label="입력 지우기"
+            className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-neutral-600 transition-all duration-150 hover:bg-neutral-300 hover:text-neutral-900 active:scale-90 dark:bg-neutral-800 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-100"
+          >
+            <CloseIcon size={10} strokeWidth={2.5} className="shrink-0" />
+          </button>
         ) : null}
+
+        {suffix != null ? (
+          <span className="shrink-0 select-none text-xs text-muted-foreground font-medium">
+            {suffix}
+          </span>
+        ) : null}
+
         {rightIcon ? (
-          <span className="inline-flex shrink-0 opacity-80 [&_svg]:size-4">
+          <span className="inline-flex shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-4">
             {rightIcon}
           </span>
         ) : null}
@@ -124,6 +200,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     );
   }
 );
+
 Input.displayName = "Input";
 
-export { Input, inputVariants };
+export { Input, inputContainerVariants, inputContainerVariants as inputVariants };

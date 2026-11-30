@@ -3,37 +3,56 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 /**
- * SegmentedControl — Figma "BO UI Kit" Segmented Control(node 9705:88227). 단일 선택 세그먼트.
+ * SegmentedControl — P.V UI Kit Tabs Segmented Pill (Node 1953:12386, Page 1953:9037).
  *
- * 컨테이너(bg-accent, p-0.5) 안에 균등 너비 세그먼트. 선택 세그먼트만 bg-card + shadow(흰 알약),
- * 나머지는 muted-foreground 텍스트. Style: Rounded(rounded-full) / Regular(rounded-radius) / Sharp(rounded-none).
- * 제어/비제어(value/onValueChange). (Figma 의 다층 그림자는 shadow-xs 로 근사.)
- *
- * 접근성: radio-group.tsx 와 같은 숨긴 네이티브 `<input type=radio>` 방식 — 화살표 키 이동/선택,
- * 그룹 단위 Tab 스톱, 폼 시맨틱을 브라우저가 제공한다. 시각은 peer-* 로 input 상태를 반영.
+ * P.V UI Kit 스펙 & SEED Design 인터랙션:
+ * - 컨테이너: rounded-[10px] bg-secondary/80 p-1 text-muted-foreground
+ * - 선택된 세그먼트: bg-card text-foreground shadow-xs font-semibold rounded-[8px]
+ * - SEED 150ms cubic-bezier(0.2, 0, 0, 1) 트랜지션 및 active:scale-[0.97] 햅틱 인터랙션
+ * - WAI-ARIA role="radiogroup" / role="radio" 기반 키보드 탐색 완전 지원
  */
 const containerVariants = cva(
-  "inline-flex w-full items-center gap-0 bg-accent p-0.5",
+  "inline-flex w-full items-center bg-secondary/80 p-1 text-muted-foreground",
   {
     variants: {
-      segStyle: { rounded: "rounded-radius-full", regular: "rounded-radius", sharp: "rounded-none" },
+      segStyle: {
+        rounded: "rounded-full",
+        regular: "rounded-[10px]",
+        sharp: "rounded-none",
+      },
+      size: {
+        sm: "h-7 p-0.5 text-xs",
+        default: "h-9 p-1 text-sm",
+        lg: "h-11 p-1.5 text-base",
+      },
     },
-    defaultVariants: { segStyle: "rounded" },
+    defaultVariants: { segStyle: "regular", size: "default" },
   }
 );
+
 const segmentVariants = cva(
-  "flex w-full items-center justify-center gap-1 px-3 py-2 text-sm font-medium transition-colors " +
-    "peer-focus-visible:ring-[3px] peer-focus-visible:ring-offset-0 peer-focus-visible:ring-disabled/[0.07] peer-focus-visible:z-10 " +
-    "peer-disabled:pointer-events-none peer-disabled:opacity-[0.64]",
+  "flex w-full items-center justify-center gap-1.5 whitespace-nowrap font-medium select-none outline-none " +
+    "transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:scale-[0.97] " +
+    "peer-focus-visible:ring-2 peer-focus-visible:ring-primary/20 " +
+    "peer-disabled:pointer-events-none peer-disabled:opacity-50",
   {
     variants: {
-      segStyle: { rounded: "rounded-radius-full", regular: "rounded-radius-lg", sharp: "rounded-none" },
+      segStyle: {
+        rounded: "rounded-full",
+        regular: "rounded-[8px]",
+        sharp: "rounded-none",
+      },
+      size: {
+        sm: "px-2 py-0.5 text-xs",
+        default: "px-3 py-1 text-sm",
+        lg: "px-4 py-1.5 text-base",
+      },
       active: {
-        true: "bg-card text-foreground shadow-xs",
+        true: "bg-card text-foreground shadow-xs font-semibold",
         false: "text-muted-foreground hover:text-foreground",
       },
     },
-    defaultVariants: { segStyle: "rounded", active: false },
+    defaultVariants: { segStyle: "regular", size: "default", active: false },
   }
 );
 
@@ -55,22 +74,37 @@ export interface SegmentedControlProps
 }
 
 const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>(
-  ({ className, options, value, defaultValue, onValueChange, segStyle, name, ...props }, ref) => {
+  (
+    {
+      className,
+      options,
+      value,
+      defaultValue,
+      onValueChange,
+      segStyle = "regular",
+      size = "default",
+      name,
+      ...props
+    },
+    ref
+  ) => {
     const isControlled = value !== undefined;
     const [internal, setInternal] = React.useState(defaultValue ?? options[0]?.value);
     const current = isControlled ? value : internal;
     const autoName = React.useId();
     const groupName = name ?? autoName;
+
     const select = (v: string) => {
       if (!isControlled) setInternal(v);
       onValueChange?.(v);
     };
+
     return (
       <div
         ref={ref}
         role="radiogroup"
-        data-node-id="9705:88227"
-        className={cn(containerVariants({ segStyle }), className)}
+        data-node-id="1953:12386"
+        className={cn(containerVariants({ segStyle, size }), className)}
         {...props}
       >
         {options.map((opt) => {
@@ -78,7 +112,10 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
           return (
             <label
               key={opt.value}
-              className={cn("flex flex-1", opt.disabled ? "cursor-not-allowed" : "cursor-pointer")}
+              className={cn(
+                "flex flex-1",
+                opt.disabled ? "cursor-not-allowed" : "cursor-pointer"
+              )}
             >
               <input
                 type="radio"
@@ -89,7 +126,9 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
                 onChange={() => select(opt.value)}
                 className="peer sr-only"
               />
-              <span className={segmentVariants({ segStyle, active })}>{opt.label}</span>
+              <span className={segmentVariants({ segStyle, size, active })}>
+                {opt.label}
+              </span>
             </label>
           );
         })}
@@ -99,4 +138,4 @@ const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>
 );
 SegmentedControl.displayName = "SegmentedControl";
 
-export { SegmentedControl, segmentVariants };
+export { SegmentedControl, segmentVariants, containerVariants };

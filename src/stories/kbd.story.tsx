@@ -1,31 +1,28 @@
 import type * as React from "react";
 import { Kbd } from "../components/ui/kbd";
+import { ReturnIcon } from "../components/ui/icons";
 import type { Story } from "../playground/types";
-
-/** Figma 기본 아이콘 mini/arrow-turn-right-up(1673:4773) 대응 인라인 SVG */
-function ArrowTurnRightUpIcon() {
-  return (
-    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <path
-        d="M2.5 11h4.75a2 2 0 0 0 2-2V3.25M6.75 5.75l2.5-2.5 2.5 2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export const kbdStory: Story = {
   name: "Kbd",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7658-2132",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=2255-18110",
   controls: [
     { type: "text", name: "label", label: "label", default: "K" },
-    { type: "boolean", name: "background", label: "background", default: true },
+    {
+      type: "select",
+      name: "variant",
+      label: "variant",
+      options: ["default", "alt", "ghost"],
+      default: "default",
+    },
     { type: "boolean", name: "isIcon", label: "isIcon (아이콘 콘텐츠)", default: false },
   ],
   render: (args) => (
-    <Kbd background={Boolean(args.background)} isIcon={Boolean(args.isIcon)}>
-      {args.isIcon ? <ArrowTurnRightUpIcon /> : String(args.label)}
+    <Kbd
+      variant={args.variant as "default" | "alt" | "ghost"}
+      isIcon={Boolean(args.isIcon)}
+    >
+      {args.isIcon ? <ReturnIcon className="size-3" /> : String(args.label)}
     </Kbd>
   ),
   gallery: <KbdGallery />,
@@ -34,40 +31,43 @@ export const kbdStory: Story = {
 function KbdGallery() {
   return (
     <div className="flex flex-col gap-6">
-      {/* 2^2 variant 매트릭스 (Figma 세트와 동일) */}
+      {/* P.V UI Kit variant 매트릭스 */}
       <div className="flex items-center gap-6">
-        <Labeled label="bg + text">
-          <Kbd>K</Kbd>
+        <Labeled label="Default (bg-secondary)">
+          <Kbd variant="default">K</Kbd>
         </Labeled>
-        <Labeled label="bg + icon">
-          <Kbd isIcon>
-            <ArrowTurnRightUpIcon />
+        <Labeled label="Alt / Keycap (border + shadow)">
+          <Kbd variant="alt">K</Kbd>
+        </Labeled>
+        <Labeled label="Default + icon">
+          <Kbd variant="default" isIcon>
+            <ReturnIcon className="size-3" />
           </Kbd>
         </Labeled>
-        <Labeled label="no bg + text">
-          <Kbd background={false}>K</Kbd>
-        </Labeled>
-        <Labeled label="no bg + icon">
-          <Kbd background={false} isIcon>
-            <ArrowTurnRightUpIcon />
+        <Labeled label="Alt + icon">
+          <Kbd variant="alt" isIcon>
+            <ReturnIcon className="size-3" />
           </Kbd>
+        </Labeled>
+        <Labeled label="Ghost">
+          <Kbd variant="ghost">ESC</Kbd>
         </Labeled>
       </div>
       {/* 조합 사용 예 */}
       <div className="flex items-center gap-4 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-0.5">
-          <Kbd>⌘</Kbd>
-          <Kbd>K</Kbd>
+          <Kbd variant="alt">⌘</Kbd>
+          <Kbd variant="alt">K</Kbd>
         </span>
         <span className="inline-flex items-center gap-0.5">
-          <Kbd>Ctrl</Kbd>
-          <Kbd>Shift</Kbd>
-          <Kbd>P</Kbd>
+          <Kbd variant="alt">Ctrl</Kbd>
+          <Kbd variant="alt">Shift</Kbd>
+          <Kbd variant="alt">P</Kbd>
         </span>
         <span className="inline-flex items-center gap-1">
-          검색
-          <Kbd isIcon>
-            <ArrowTurnRightUpIcon />
+          실행
+          <Kbd variant="default" isIcon>
+            <ReturnIcon className="size-3" />
           </Kbd>
         </span>
       </div>

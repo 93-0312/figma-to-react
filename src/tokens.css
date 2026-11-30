@@ -1,83 +1,76 @@
 /**
- * 디자인 토큰 (단일 소스) — "BO UI Kit" (Figma) 파운데이션에서 추출.
+ * 디자인 토큰 (단일 소스) — "P.V UI Kit" (Figma) 파운데이션에서 추출.
  * 색상은 Tailwind 불투명도 유틸리티 지원을 위해 RGB 채널(공백 구분)로 저장한다.
  *
  * 이 파일은 앱(src/index.css 가 @import)과 npm 라이브러리(dist/styles.css 빌드)가
  * **함께** 사용한다. 토큰을 바꿀 땐 여기만 고치면 양쪽에 반영된다.
  */
 :root {
-  --background: 248 250 252; /* #f8fafc */
-  --foreground: 33 34 38; /* #212226 — 기본 텍스트/아이콘 (2026-07-14 갱신, 이전 #1d293d, VariableID:5632:2333) */
+  --background: 250 250 250; /* #fafafa — P.V UI Kit Neutral 50 */
+  --foreground: 23 23 23; /* #171717 — P.V UI Kit Neutral 900 */
   --card: 255 255 255; /* #ffffff */
-  --card-foreground: 2 6 24; /* #020618 */
-  --primary: 43 127 255; /* #2B7FFF */
+  --card-foreground: 23 23 23; /* #171717 */
+  --primary: 30 58 138; /* #1e3a8a — P.V UI Kit Blue 900 (VariableID:1953:9380) */
   --primary-foreground: 255 255 255; /* #ffffff */
-  --secondary: 226 232 240; /* #e2e8f0 */
-  --secondary-foreground: 49 65 88; /* #314158 */
-  --accent: 239 242 247; /* #eff2f7 — Select/메뉴 항목 hover 배경 (2026-07-14 갱신, 이전 #e6eaf0, VariableID:5632:2342) */
-  --accent-foreground: 43 127 255; /* #2b7fff — Select 항목 텍스트(primary 와 동일) */
-  --popover: 255 255 255; /* #ffffff — Select 드롭다운 패널 배경 */
-  --popover-foreground: 2 6 24; /* #020618 */
-  /* 상태 색(2026-06 Figma 갱신값으로 통일). Badge/Chip + 기존 에러/성공 표시 공유. */
-  --destructive: 251 44 54; /* #fb2c36 — Destructive 채움 + 폼 에러 */
-  --destructive-foreground: 231 0 11; /* #e7000b — 에러 텍스트/Tinted */
-  --success: 0 187 167; /* #00bba7 — success 채움 (Figma 2026-07-13 갱신, VariableID:5632:2350) */
-  --success-foreground: 0 187 167; /* #00bba7 — 성공 텍스트/Tinted (2026-07-13: success 와 동일값으로 통일, VariableID:5632:2351) */
-  --warning: 255 186 0; /* #ffba00 — warning 채움 */
-  --warning-foreground: 253 154 0; /* #fd9a00 — warning 텍스트/Tinted */
-  --info: 43 127 255; /* #2b7fff — info(= primary 값) */
-  --info-foreground: 21 93 252; /* #155dfc — info 텍스트/Tinted */
-  --muted-foreground: 15 23 43; /* #0f172b @ 50% → muted-foreground */
-  /* border/input(2026-07 Figma 갱신): 기존엔 두 변수(5632:2354/5632:2355)가 우연히 같은 값
-     (#0f172b@8%)이라 --border 하나로 공유했으나, 이번 갱신으로 서로 다른 불투명 색으로 갈라짐
-     → input 토큰을 신규 분리. */
-  --border: 230 234 240; /* #e6eaf0 — 일반 테두리(Button outline/Dialog/Toast/Tabs 등), VariableID:5632:2354 (2026-07-13 갱신) */
-  --input: 205 212 220; /* #cdd4dc — 폼 컨트롤 테두리(Input/Textarea/Checkbox/Switch 등), VariableID:5632:2355 (2026-07-27 갱신, 이전 #e1e6ec — 2026-07-14 값으로 되돌아감) */
-  --ring: 43 127 255; /* #2B7FFF — primary 와 동일 */
-  --disabled: 69 85 108; /* #45556c — Figma `disabled` 토큰. OTP active 슬롯 테두리/링 등 */
-  --tertiary-foreground: 141 149 162; /* #8d95a2 — 3차(가장 옅은) 텍스트/아이콘. Breadcrumb 비활성 링크/구분자(2026-07-27:
-     기존 muted-foreground@50% 근사 대신 전용 불투명 토큰으로 분리, VariableID:10095:7149). Button/Input 등의 Disabled
-     라벨색(VariableID:9929:48916)도 동일 값이나 그쪽은 opacity-50 근사를 그대로 유지(미변경 범위). */
-  --backdrop: 16 16 18; /* #101012 — Figma Overlay 토큰. Dialog/Sheet/Drawer 백드롭(32% 알파는 사용처에서) */
-  --tooltip: 38 38 38; /* #262626 — Tooltip 배경(항상 다크 칩, 2026-07-27 갱신: 기존 popover 흰 배경+테두리+그림자 →
-     테두리/그림자 없는 다크 칩으로 재설계, VariableID:5632:2340) */
-  --tooltip-foreground: 255 255 255; /* #ffffff — Tooltip 텍스트, VariableID:5632:2339 */
+  --secondary: 245 245 245; /* #f5f5f5 — P.V UI Kit Neutral 100 (VariableID:1953:9382) */
+  --secondary-foreground: 23 23 23; /* #171717 */
+  --accent: 245 245 245; /* #f5f5f5 — P.V UI Kit Neutral 100 */
+  --accent-foreground: 23 23 23; /* #171717 */
+  --popover: 255 255 255; /* #ffffff */
+  --popover-foreground: 23 23 23; /* #171717 */
+  --destructive: 220 38 38; /* #dc2626 — P.V UI Kit Red 600 (VariableID:1953:9388) */
+  --destructive-foreground: 255 255 255; /* #ffffff */
+  --success: 0 187 167; /* #00bba7 */
+  --success-foreground: 0 187 167; /* #00bba7 */
+  --warning: 255 186 0; /* #ffba00 */
+  --warning-foreground: 253 154 0; /* #fd9a00 */
+  --info: 30 58 138; /* #1e3a8a */
+  --info-foreground: 30 58 138; /* #1e3a8a */
+  --muted-foreground: 115 115 115; /* #737373 — P.V UI Kit Neutral 500 */
+  --border: 229 229 229; /* #e5e5e5 — P.V UI Kit Neutral 200 (VariableID:1953:9389) */
+  --input: 212 212 212; /* #d4d4d4 — P.V UI Kit Neutral 300 */
+  --ring: 30 58 138; /* #1e3a8a — P.V UI Kit Primary */
+  --disabled: 115 115 115; /* #737373 */
+  --tertiary-foreground: 163 163 163; /* #a3a3a3 — P.V UI Kit Neutral 400 */
+  --backdrop: 0 0 0; /* #000000 */
+  --tooltip: 23 23 23; /* #171717 */
+  --tooltip-foreground: 255 255 255; /* #ffffff */
 
   --radius: 10px;
 }
 
 /**
- * 다크 테마 — Figma "Dark Mode Preview" 기준 근사값(검증 전 TODO).
- * 정확한 다크 토큰이 필요하면 해당 프레임에서 추가 추출 가능.
+ * 다크 테마 — P.V UI Kit Neutral(Gray) & Blue 파운데이션 팔레트 기반 정합성 보정.
+ * 칠흑 같은 칙칙한 남색(#020618) 대신 세련되고 눈이 편안한 Neutral 계열(#0a0a0a, #171717, #262626) 적용.
  */
 .dark {
-  --background: 2 6 24;
-  --foreground: 248 250 252;
-  --card: 15 23 43;
-  --card-foreground: 248 250 252;
-  --primary: 43 127 255;
+  --background: 10 10 10; /* #0a0a0a — P.V UI Kit Neutral 950 */
+  --foreground: 250 250 250; /* #fafafa — P.V UI Kit Neutral 50 (선명하고 깨끗한 텍스트) */
+  --card: 23 23 23; /* #171717 — P.V UI Kit Neutral 900 */
+  --card-foreground: 250 250 250; /* #fafafa */
+  --popover: 23 23 23; /* #171717 — P.V UI Kit Neutral 900 */
+  --popover-foreground: 250 250 250; /* #fafafa */
+  --primary: 59 130 246; /* #3b82f6 — P.V UI Kit Blue 500 (다크모드 가독성 블루) */
   --primary-foreground: 255 255 255;
-  --secondary: 30 41 59;
-  --secondary-foreground: 248 250 252;
-  --accent: 30 41 59;
-  --accent-foreground: 43 127 255;
-  --popover: 15 23 43;
-  --popover-foreground: 248 250 252;
-  --destructive: 251 44 54;
-  --destructive-foreground: 248 113 113;
-  --success: 0 187 167; /* #00bba7 — light 와 동일값 사용 (2026-07-13 갱신) */
-  --success-foreground: 52 211 153; /* #34d399 (dark 근사) */
+  --secondary: 38 38 38; /* #262626 — P.V UI Kit Neutral 800 */
+  --secondary-foreground: 250 250 250;
+  --accent: 38 38 38; /* #262626 — P.V UI Kit Neutral 800 */
+  --accent-foreground: 250 250 250; /* #fafafa — 호버 시 선명한 흰색 */
+  --destructive: 220 38 38; /* #dc2626 */
+  --destructive-foreground: 255 255 255;
+  --success: 0 187 167;
+  --success-foreground: 52 211 153;
   --warning: 255 186 0;
   --warning-foreground: 253 154 0;
-  --info: 43 127 255;
-  --info-foreground: 96 165 250; /* dark 근사 */
-  --muted-foreground: 148 163 184;
-  --border: 34 41 58; /* 근사값(다크 Figma 미검증) — 기존 white@8% 를 card(#0f172b) 위 blend 로 환산 */
-  --input: 42 50 68; /* 근사값(다크 Figma 미검증) */
-  --ring: 43 127 255;
-  --disabled: 69 85 108;
-  --tertiary-foreground: 148 163 184; /* 근사값(다크 Figma 미검증) — light 의 --muted-foreground 다크값을 재사용 */
-  --backdrop: 16 16 18; /* light 와 동일값 (기존 리터럴이 양 테마 공통이었음) */
-  --tooltip: 38 38 38; /* light 와 동일값 — 항상 다크 칩이라 테마 무관으로 간주(다크 Figma 미검증) */
-  --tooltip-foreground: 255 255 255; /* light 와 동일값 */
+  --info: 59 130 246;
+  --info-foreground: 96 165 250;
+  --muted-foreground: 163 163 163; /* #a3a3a3 — P.V UI Kit Neutral 400 */
+  --border: 38 38 38; /* #262626 — P.V UI Kit Neutral 800 */
+  --input: 64 64 64; /* #404040 — P.V UI Kit Neutral 700 */
+  --ring: 59 130 246; /* #3b82f6 */
+  --disabled: 82 82 82; /* #525252 — P.V UI Kit Neutral 600 */
+  --tertiary-foreground: 115 115 115; /* #737373 */
+  --backdrop: 0 0 0;
+  --tooltip: 38 38 38;
+  --tooltip-foreground: 255 255 255;
 }

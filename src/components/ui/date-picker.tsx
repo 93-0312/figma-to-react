@@ -2,24 +2,14 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 import { Input, type InputProps } from "./input";
 import { Calendar, type CalendarProps } from "./calendar";
+import { CalendarIcon, ChevronDownIcon } from "./icons";
 
 /**
- * DatePicker — Figma "BO UI Kit" DatePicker(node 7954:7493).
- * Input 트리거(캘린더 아이콘 + 포맷된 날짜 + 셰브론) 아래에 Calendar 팝업이 뜨는 합성 컴포넌트.
+ * DatePicker — P.V UI Kit Date Picker (Page 1999:6574, Node 1999:6891).
+ * Input 트리거(캘린더 아이콘 + 선택 날짜 + 셰브론) 아래에 Calendar 팝업이 뜨는 합성 컴포넌트.
  *
- * Figma 구조 1:1:
- *  - 트리거 = Input(7745:699) 인스턴스: LeftIcon=outline/calendar, RightIcon=mini/chevron-down,
- *    Label="February 18th, 2026"(기본 포맷) → 기존 Input 컴포넌트 재사용(readOnly).
- *  - 팝업 = Calendar(7953:3826) 인스턴스: fill 흰색(bg-card) + shadow-overlay
- *    (Figma DROP_SHADOW 0/4/6/-4 5% + 0/10/15/-3 5% = 기존 `shadow-overlay` 토큰과 동일값),
- *    트리거와 간격 4px(gap-1 → mt-1).
- *  - Calendar 의 `WithPresets`/`monthYearControl` 등은 그대로 전달.
- *
- * 동작: 클릭/Enter/Space/ArrowDown 으로 열림, 날짜 선택·바깥 클릭·Escape 로 닫힘
- * (닫힐 때 트리거로 포커스 복귀 — select.tsx 패턴). 제어/비제어 지원.
- * `name` 지정 시 hidden input 으로 ISO(yyyy-mm-dd) 값이 폼 제출에 실린다.
- *
- * 접근성: 트리거 aria-haspopup="dialog" + aria-expanded, 팝업 role="dialog".
+ * - 트리거: Input (LeftIcon: CalendarIcon, RightIcon: ChevronDownIcon)
+ * - 팝업: rounded-[14px], border border-border, shadow-lg, SEED 150ms bezier 진입
  */
 export interface DatePickerProps
   extends Pick<InputProps, "inputSize" | "invalid">,
@@ -27,26 +17,19 @@ export interface DatePickerProps
       CalendarProps,
       "withPresets" | "presets" | "monthYearControl" | "isDateDisabled" | "today"
     > {
-  /** 제어 값 */
   value?: Date | null;
-  /** 비제어 초기 값 */
   defaultValue?: Date | null;
   onValueChange?: (date: Date) => void;
   placeholder?: string;
-  /** 표시 포맷(기본: "February 18th, 2026" — Figma 라벨과 동일한 영문 서수 포맷) */
   formatDate?: (date: Date) => string;
   disabled?: boolean;
-  /** 팝업 초기 열림(갤러리/데모용) */
   defaultOpen?: boolean;
   id?: string;
   name?: string;
-  /** 트리거(Input 컨테이너) 클래스 */
   className?: string;
-  /** 팝업 Calendar 클래스 */
   calendarClassName?: string;
 }
 
-/** "February 18th, 2026" — Figma 트리거 라벨 포맷 */
 function defaultFormatDate(d: Date): string {
   const MONTHS = [
     "January", "February", "March", "April", "May", "June",
@@ -70,27 +53,6 @@ function defaultFormatDate(d: Date): string {
 
 const toISO = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-
-/* ---------- 아이콘 (인라인 SVG, currentColor) ---------- */
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
-      <rect x="4" y="5.5" width="16" height="15" rx="2.5" />
-      <path d="M4 10h16M8.5 3.5v3.4M15.5 3.5v3.4" strokeLinecap="round" />
-    </svg>
-  );
-}
-function ChevronDownIcon() {
-  return (
-    <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden>
-      <path
-        fillRule="evenodd"
-        d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 10.94l3.71-3.71a.75.75 0 1 1 1.08 1.04l-4.25 4.25a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06Z"
-        clipRule="evenodd"
-      />
-    </svg>
-  );
-}
 
 const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
   (
@@ -127,7 +89,6 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
 
     React.useImperativeHandle(ref, () => inputRef.current as HTMLInputElement);
 
-    // 바깥 클릭으로 닫기 (select.tsx 패턴)
     React.useEffect(() => {
       if (!open) return;
       const onPointerDown = (e: MouseEvent) => {
@@ -147,7 +108,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
     };
 
     return (
-      <div ref={rootRef} className="relative" data-node-id="7954:7493">
+      <div ref={rootRef} className="relative inline-block" data-node-id="1999:6891">
         <Input
           ref={inputRef}
           id={id}
@@ -157,8 +118,8 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
           invalid={invalid}
           value={current ? formatDate(current) : ""}
           placeholder={placeholder}
-          leftIcon={<CalendarIcon />}
-          rightIcon={<ChevronDownIcon />}
+          leftIcon={<CalendarIcon className="size-4 text-muted-foreground" />}
+          rightIcon={<ChevronDownIcon className="size-4 text-muted-foreground" />}
           containerClassName={cn("cursor-pointer select-none", className)}
           className="cursor-pointer"
           role="combobox"
@@ -186,7 +147,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
             id={dialogId}
             role="dialog"
             aria-label="Choose date"
-            className="absolute left-0 top-full z-50 mt-1"
+            className="absolute left-0 top-full z-50 mt-1.5 transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)]"
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 e.stopPropagation();
@@ -204,7 +165,7 @@ const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(
               monthYearControl={monthYearControl}
               isDateDisabled={isDateDisabled}
               today={today}
-              className={cn("shadow-overlay", calendarClassName)}
+              className={cn("shadow-xl border border-border", calendarClassName)}
             />
           </div>
         )}

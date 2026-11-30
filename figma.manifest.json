@@ -1,17 +1,20 @@
 {
   "$schema": "./figma.manifest.schema.json",
-  "fileKey": "LFA5EyNbUdPvi8Rbuf2tJC",
-  "fileName": "BO UI Kit",
-  "lastSyncedVersion": "2387129882388934829",
-  "lastSyncedAt": "2026-08-13T08:47:57.844Z",
+  "fileKey": "nWWbXWk6UCKXHM28os0NTd",
+  "fileName": "P.V UI Kit",
+  "lastSyncedVersion": "2401489462415485424",
+  "lastSyncedAt": "2026-09-21T02:39:16Z",
   "tokens": {
     "css": "src/index.css",
     "tailwind": "tailwind.config.js",
     "sourcePages": {
-      "colors": "1606:9445",
-      "typography": "1606:9446",
-      "spacing": "1606:9447",
-      "effects": "1606:9450"
+      "colors": "1953:8994",
+      "typography": "1953:8995",
+      "spacing": "4097:39",
+      "effects": "1953:8997",
+      "radius": "4098:25",
+      "grids": "4093:14720",
+      "breakpoints": "4093:14809"
     },
     "note": "토큰은 컴포넌트 노드에 바인딩돼 있어 get_variable_defs 로 추출. 파운데이션 페이지는 시각 문서라 변수 비어있음."
   },
@@ -20,90 +23,85 @@
       "name": "Button",
       "file": "src/components/ui/button.tsx",
       "story": "src/stories/button.story.tsx",
-      "figmaPage": "1606:9458",
-      "figmaNodeId": "1692:74",
+      "figmaPage": "1953:9005",
+      "figmaNodeId": "1953:29720",
       "variants": {
-        "type": [
-          "Default",
-          "Outline",
+        "variant": [
+          "Primary",
           "Secondary",
+          "Outline",
+          "Ghost",
           "Destructive",
-          "DestructiveTinted",
-          "Link",
-          "Ghost"
+          "Link"
         ],
         "size": [
-          "Extra-small",
+          "Extra small",
           "Small",
           "Default",
-          "Large",
-          "Extra-large"
+          "Large"
         ],
         "state": [
+          "Default",
+          "Hover & Active",
           "Focus",
           "Disabled",
-          "Pressed",
-          "Default",
-          "Hover",
-          "Loading"
+          "Invalid"
         ]
       },
-      "notes": "icon/rightIcon 슬롯. PillButton(rounded-full)은 `pill` prop 으로 지원(별도 컴포넌트 대신 Button 확장)."
+      "notes": "P.V UI Kit Button. icon/rightIcon 슬롯, loading/spinner 슬롯, invalid 에러 상태 지원."
     },
     {
       "name": "Checkbox",
       "file": "src/components/ui/checkbox.tsx",
       "story": "src/stories/checkbox.story.tsx",
-      "figmaPage": "1606:9460",
-      "figmaNodeId": "5667:129",
+      "figmaPage": "1953:9009",
+      "figmaNodeId": "1953:26531",
       "variants": {
-        "isSelected": [
+        "Checked?": [
+          "False",
           "True",
-          "False"
+          "Indeterminate"
         ],
-        "isParent": [
-          "False",
-          "True"
-        ],
-        "disabled": [
-          "False",
-          "True"
-        ],
-        "mobile": [
-          "False",
-          "True"
+        "State": [
+          "Default",
+          "Focus",
+          "Error Focus",
+          "Disabled"
         ]
       },
-      "notes": "라벨 없는 .Selector 박스 전용. IsSelected 가 마스터 게이트(checked=false→빈 박스). Title/Description/Card 가 붙은 CheckBox(1719:1533)는 사용 예시라 미추출."
+      "notes": "P.V UI Kit Checkbox (Node 1953:26531). SEED 햅틱 축소(active:scale-92), 체크 스프링 모션, Lucide 아이콘, 라벨/설명 슬롯 지원."
     },
     {
       "name": "Input",
       "file": "src/components/ui/input.tsx",
       "story": "src/stories/input.story.tsx",
-      "figmaPage": "5651:4474",
-      "figmaNodeId": "7745:699",
+      "figmaPage": "1953:9018",
+      "figmaNodeId": "1953:18886",
       "variants": {
-        "type": [
-          "Default",
-          "MultiSelect",
+        "Size": [
+          "Extra small",
+          "Small",
+          "Regular",
+          "Large"
+        ],
+        "State": [
+          "Empty",
+          "Placeholder",
+          "Value",
           "Focus",
           "Error",
-          "ErrorFocused",
+          "Error Focus",
           "Disabled",
-          "File",
-          "InnerLabel"
+          "Error Placeholder"
         ],
-        "size": [
+        "Position": [
           "Default",
-          "Large",
-          "Small"
-        ],
-        "fill": [
-          "False",
-          "True"
+          "Left",
+          "Right",
+          "Middle"
         ]
       },
-      "notes": "슬롯형 입력(left/right icon, prefix/suffix). 상태: Default/Error(border destructive)/Disabled(opacity64)/Focus(ring). 사이즈 sm/md/lg(h28/32/36). 변형 처리 위치: 인라인 Button/Badge/Kbd·InnerLabel→InputGroup, File→FileInput. Fill 은 배경이 아니라 placeholder(#8d95a2)↔값(#212226) 텍스트 색이라 prop 불필요. MultiSelect 는 Figma 미완성(Default 와 동일, 칩 디자인 없음). darkBackground 는 48개 variant 전부 visible:false 인 디자인 파일 헬퍼라 구현 대상 아님.",
+      "notes": "P.V UI Kit Input (Node 1953:18886). SEED 인터랙션(150ms bezier, clearable 원클릭 지우기, 햅틱) 및 P.V 4종 사이즈/그룹 연결형 Position 지원.",
       "variantCoverage": {
         "type=File": "src/components/ui/file-input.tsx",
         "type=InnerLabel": "src/components/ui/input-group.tsx",
@@ -116,17 +114,17 @@
       "name": "Label",
       "file": "src/components/ui/label.tsx",
       "story": "src/stories/label.story.tsx",
-      "figmaPage": "5651:4492",
-      "figmaNodeId": "7658:2157",
+      "figmaPage": "1953:9021",
+      "figmaNodeId": "1953:18500",
       "variants": {},
-      "notes": "접근성 라벨(label 요소). text-xs Medium, foreground. htmlFor 로 컨트롤 연결."
+      "notes": "P.V UI Kit Label (Node 1953:18500, Page 1953:9021). 14px Pretendard medium/normal, default/error 상태 및 block/inline 레이아웃 지원."
     },
     {
       "name": "Field",
       "file": "src/components/ui/field.tsx",
       "story": "src/stories/field.story.tsx",
-      "figmaPage": "5651:4444",
-      "figmaNodeId": "7745:713",
+      "figmaPage": "1953:9016",
+      "figmaNodeId": "1953:20683",
       "variants": {
         "type": [
           "Default",
@@ -135,26 +133,27 @@
           "Validity"
         ]
       },
-      "notes": "label+필수*+control children+보조영역. Type→보조영역 prop(error/description/validity) 매핑. label 은 Figma Inter→프로젝트 Pretendard 로 변환."
+      "notes": "P.V UI Kit Field (Vertical 1953:20683, Horizontal 1953:20777, Page 1953:9016). 라벨+필수*+컨트롤+보조영역(설명/에러/validity)."
     },
     {
       "name": "Input OTP",
       "file": "src/components/ui/input-otp.tsx",
       "story": "src/stories/input-otp.story.tsx",
-      "figmaNodeId": "8060:1580",
+      "figmaNodeId": "1999:16048",
       "variants": {
         "isLarge": [
           "False",
           "True"
         ]
       },
-      "notes": "슬롯형 OTP(title+슬롯행+belowText). 6자리 3-3 그룹(InputOTPSeparator). IsLarge→isLarge(32px/36px). 슬롯 상태: 기본/채움(char)/active(다음 입력 위치, disabled 색 링). active 슬롯 색은 Figma `disabled`(#45556c) 토큰 → --disabled 신규 추가."
+      "notes": "P.V UI Kit Input OTP (Node 1999:16048, Page 1999:15927). 4종 사이즈, 연결형 그룹(Left/Middle/Right), active 링 및 에러 상태 지원.",
+      "figmaPage": "1999:15927"
     },
     {
       "name": "Meter",
       "file": "src/components/ui/meter.tsx",
       "story": "src/stories/meter.story.tsx",
-      "figmaNodeId": "7664:31",
+      "figmaNodeId": "1953:17809",
       "variants": {
         "showLabels": [
           false,
@@ -165,13 +164,14 @@
           true
         ]
       },
-      "notes": "수치 표시 막대(role=meter+aria-value*). 라벨행(label·valueLabel) + 8px 트랙(bg-input)+인디케이터(bg-primary, width=value%). value/min/max prop, 채움% 자동. .MeterBlock(7664:32)은 내부 빌딩블록이라 미추출."
+      "notes": "P.V UI Kit Meter & Progress (Node 1953:17809, Page 1953:9023). 6px rounded-full 트랙, SEED 300ms bezier 너비 트랜지션, 라벨행 지원.",
+      "figmaPage": "1953:9023"
     },
     {
       "name": "Toggle",
       "file": "src/components/ui/toggle.tsx",
       "story": "src/stories/toggle.story.tsx",
-      "figmaNodeId": "5685:204",
+      "figmaNodeId": "1999:10837",
       "variants": {
         "state": [
           "Default",
@@ -196,13 +196,14 @@
           "True"
         ]
       },
-      "notes": "2-state 버튼. (2026-06-16) hover 가 State 한 축에서 별도 축 IsHovered(T/F)로 분리됨 → 우리의 직교 :hover 매핑과 1:1(코드 동작 불변). 매핑: pressed(=Active/on)·:hover(=IsHovered)·disabled·기본. on=secondary/64(Figma muted #e2e8f0), on+hover 동일(호버로 안 바뀜), hover(off)=card/50, disabled=opacity50(pointer-events-none이라 hover 무관). IsOutline→variant outline(border+card+shadow). 텍스트=foreground(#1d293d, Figma 'card-foreground'에 대응). (State 에 잔존하는 Hover 값 = Default+IsHovered=True 표현.)"
+      "notes": "P.V UI Kit Toggle (Node 1999:10837, Page 1999:10681). 2-state 온/오프, Ghost/Outline 변형, SEED 햅틱 축소 지원.",
+      "figmaPage": "1999:10681"
     },
     {
       "name": "Toggle Group",
       "file": "src/components/ui/toggle-group.tsx",
       "story": "src/stories/toggle-group.story.tsx",
-      "figmaNodeId": "5686:270",
+      "figmaNodeId": "1999:10837",
       "variants": {
         "outline": [
           "True",
@@ -218,89 +219,97 @@
           "Large"
         ]
       },
-      "notes": "Toggle 들에 공유 상태 제공(세그먼티드). type single/multiple. 아이템 테두리/모서리 이어붙임(그룹 rounded+overflow-hidden, 인접 -ml/-mt px). toggleVariants 재사용."
+      "notes": "P.V UI Kit Toggle Group (Node 1999:10837, Page 1999:10681). 연결형 토글 그룹, single/multiple 선택 모드 지원.",
+      "figmaPage": "1999:10681"
     },
     {
-      "name": "Select",
+      "name": "Select & Combobox",
       "file": "src/components/ui/select.tsx",
       "story": "src/stories/select.story.tsx",
-      "figmaNodeId": "7751:1561",
+      "figmaNodeId": "1953:13582",
       "variants": {
-        "selectItem": {
-          "selected": [
-            false,
-            true
-          ],
-          "hover": [
-            false,
-            true
-          ]
-        }
+        "Size": [
+          "Extra small",
+          "Small",
+          "Default",
+          "Large"
+        ],
+        "State": [
+          "Placeholder",
+          "Default",
+          "Focus",
+          "Error focus",
+          "Disabled",
+          "Error"
+        ],
+        "Lines": [
+          "1 Line",
+          "2 Lines"
+        ]
       },
-      "notes": "드롭다운 선택. 패널=popover bg+border+rounded-xl+shadow-popover+gap-px(node 7751:1561). 항목 .SelectItem(7751:1704): h28 rounded-lg text-xs medium accent-foreground, 선택=체크+bg primary/4%, hover=bg accent(#f8fafc). 트리거는 Figma에 없어 Input 관례(회색 3px 포커스)로 디자인. 미구현: ComboBox(검색형)/MultiSelect/fadeOnBot/per-item 아이콘 데모. 신규 토큰: popover/accent/accent-foreground + shadow-popover."
+      "notes": "P.V UI Kit Select & Combobox (Node 1953:13582). 4종 사이즈, 1Line/2Line 옵션, Combobox 실시간 검색, Lucide 아이콘, SEED 팝오버 트랜지션 지원.",
+      "figmaPage": "1953:9034"
     },
     {
       "name": "Switch",
       "file": "src/components/ui/switch.tsx",
       "story": "src/stories/switch.story.tsx",
-      "figmaNodeId": "7715:1962",
+      "figmaNodeId": "1953:13000",
       "variants": {
-        "size": [
+        "Size": [
           "Default",
-          "Small",
-          "Large"
+          "Small"
         ],
-        "isChecked": [
-          "False",
-          "True"
-        ],
-        "isDisabled": [
-          "False",
-          "True"
+        "State": [
+          "Unchecked",
+          "Unchecked focus",
+          "Checked focus",
+          "Checked",
+          "Unchecked disabled",
+          "Checked disabled"
         ]
       },
-      "notes": "on/off 토글. 트랙 off=input(8%)/on=success(#00d492, VariableID:5632:2350)+안쪽그림자, thumb=card+shadow-xs. size md(18×30)/lg(24×44). 제어/비제어(checked/onCheckedChange), role=switch. (2026-06-17: 트랙 on 색 primary→success 재바인딩)"
+      "notes": "P.V UI Kit Switch (Node 1953:13000). 200ms cubic-bezier(0.2, 0, 0, 1) 스프링 트랜지션 및 햅틱 피드백(active:scale-96), 2종 규격(Default 32×18, Small 24×14), 라벨/설명 슬롯 지원.",
+      "figmaPage": "1953:9035"
     },
     {
       "name": "Separator",
       "file": "src/components/ui/separator.tsx",
       "story": "src/stories/separator.story.tsx",
-      "figmaNodeId": "3605:3065",
+      "figmaNodeId": "1953:14894",
       "variants": {
-        "spacing": [
-          "0",
-          "2",
-          "4",
-          "8",
-          "12",
-          "16",
-          "20"
+        "Spacing": [
+          "None",
+          "Regular",
+          "Spacious"
         ],
-        "orientation": [
-          "Horizontal",
+        "Direction": [
+          "Default",
           "Vertical"
         ]
       },
-      "notes": "1px 구분선(border 토큰 8%). horizontal=h-px w-full / vertical=w-px h-full. decorative=false 시 role=separator. Figma Spacing 변형은 여백(className margin)으로 처리."
+      "notes": "P.V UI Kit Separator (Node 1953:14894, Page 1953:9028). 1px 구분선, Spacing 여백(None/Regular 8px/Spacious 16px) 및 Direction 지원.",
+      "figmaPage": "1953:9028"
     },
     {
       "name": "Skeleton",
       "file": "src/components/ui/skeleton.tsx",
       "story": "src/stories/skeleton.story.tsx",
-      "figmaNodeId": "7669:1885",
+      "figmaNodeId": "1957:49254",
       "variants": {
         "step": [
           "First",
           "Last"
         ]
       },
-      "notes": "로딩 플레이스홀더 프리미티브(animate-pulse + bg-secondary). Figma 노드는 아바타+텍스트+버튼 사용 예시라 단위 블록으로 추출(크기/모양은 className). bg=Figma muted #e2e8f0=프로젝트 secondary 토큰."
+      "notes": "P.V UI Kit Skeleton (Node 1957:49254, Page 1953:9031). animate-pulse 및 bg-secondary 토큰 연동.",
+      "figmaPage": "1953:9031"
     },
     {
       "name": "Spinner",
       "file": "src/components/ui/spinner.tsx",
       "story": "src/stories/spinner.story.tsx",
-      "figmaNodeId": "7707:393",
+      "figmaNodeId": "1953:14612",
       "variants": {
         "size": [
           "sm",
@@ -308,101 +317,83 @@
           "lg"
         ]
       },
-      "notes": "로딩 인디케이터. Figma 회전 프레임(7일 만료 이미지)을 인라인 SVG 링+animate-spin 으로 대체(색 currentColor 상속). size 16/24/32. role=status."
+      "notes": "P.V UI Kit Spinner (Node 1953:14612, Page 1953:9033). Lucide SpinnerIcon 연동, sm/default/lg 규격 지원.",
+      "figmaPage": "1953:9033"
     },
     {
       "name": "Textarea",
       "file": "src/components/ui/textarea.tsx",
       "story": "src/stories/textarea.story.tsx",
-      "figmaNodeId": "7751:1067",
+      "figmaNodeId": "1953:11724",
       "variants": {
-        "focus": [
-          "False",
-          "True"
-        ],
-        "size": [
-          "Small",
-          "Default",
-          "Large"
-        ],
-        "fill": [
-          "False",
-          "True"
-        ],
-        "disabled": [
-          "False",
-          "True"
+        "State": [
+          "Empty",
+          "Placeholder",
+          "Value",
+          "Focus",
+          "Error",
+          "Error Focus",
+          "Disabled"
         ]
       },
-      "notes": "여러 줄 입력. Input 의 토큰/포커스 관례 재사용(회색 3px 링, border-input→focus disabled/30, invalid→destructive). bg=background, rounded-radius, shadow-xs, resize-y. size sm/md/lg(최소높이). 코너 그립은 네이티브 resize 로 대체."
+      "notes": "P.V UI Kit Textarea (Node 1953:11724, Page 1953:9038). 10px 반경(rounded-[10px]), 7종 상태, SEED 150ms bezier 포커스 링, 3종 사이즈(sm/md/lg) 및 resize 제어 지원.",
+      "figmaPage": "1953:9038"
     },
     {
       "name": "Avatar",
       "file": "src/components/ui/avatar.tsx",
       "story": "src/stories/avatar.story.tsx",
-      "figmaNodeId": "1696:153",
+      "figmaNodeId": "1953:32193",
       "variants": {
-        "circular": [
-          "True",
-          "False"
-        ],
-        "size": [
-          "24",
-          "28",
-          "32",
-          "36",
-          "40",
-          "48"
+        "Size": [
+          "Small",
+          "Default",
+          "Large"
         ]
       },
-      "notes": "이미지+폴백(이니셜). shape circle/square, size xs~2xl(24~48). 폴백 bg=secondary(Figma muted #e2e8f0)/text=muted-foreground. ring(2px background 테두리)=그룹 분리용. 이미지 로드실패 시 폴백."
+      "notes": "P.V UI Kit Avatar (Node 1953:32193, Page 1953:9002). 3종 크기, 이니셜 및 UserIcon 폴백, Online/Busy/Offline 상태 뱃지 지원.",
+      "figmaPage": "1953:9002"
     },
     {
       "name": "Avatar Group",
       "file": "src/components/ui/avatar-group.tsx",
       "story": "src/stories/avatar-group.story.tsx",
-      "figmaNodeId": "1696:220",
+      "figmaNodeId": "1953:32217",
       "variants": {
-        "size": [
-          "24",
-          "28",
-          "32",
-          "36",
-          "40",
-          "48"
+        "Size": [
+          "Small",
+          "Regular"
         ]
       },
-      "notes": "Avatar 겹쳐 쌓기. 음수마진(-ml-3)+각 아바타 ring(background 2px)로 분리. size 자식에 주입, max 초과분은 +N 요약. Avatar 재사용."
+      "notes": "P.V UI Kit Avatar Stack (Node 1953:32217, Page 1953:9002). 겹침 스택 및 2px 링 분리, max 초과분 +N 요약 카운터 지원.",
+      "figmaPage": "1953:9002"
     },
     {
       "name": "Badge",
       "file": "src/components/ui/badge.tsx",
       "story": "src/stories/badge.story.tsx",
-      "figmaNodeId": "9929:48567",
+      "figmaNodeId": "1953:31170",
       "variants": {
-        "color": [
-          "blue",
-          "red",
-          "orange",
-          "green",
-          "neutral"
+        "Variant": [
+          "Primary",
+          "Secondary",
+          "Outline",
+          "Ghost",
+          "Destructive"
         ],
-        "type": [
-          "Fill",
-          "Tinted"
-        ],
-        "disabled": [
-          false,
-          true
+        "State": [
+          "Default",
+          "Focus"
         ]
       },
-      "notes": "상태 라벨. Fill=단색+흰텍스트 / Tinted=색@8%+색-foreground. 색 매핑: blue→info(=primary), red→destructive, orange→warning, green→success, neutral→foreground. ★ 상태색 토큰을 Figma 최신값으로 통일(destructive #ef4444→#fb2c36, success-fg #047857→#00a63e + success/warning/info/foreground 신규) → Button/Input/Field 빨강·초록도 변경됨. Figma static/secondary(dark) 변형 미구현. Chip 은 노드ID stale 로 보류."
+      "notes": "P.V UI Kit Badge (Node 1953:31170, Page 1953:9003). 5종 표준 변형(Primary, Secondary, Outline, Ghost, Destructive), Left/Right Icon 슬롯, Spinner 로딩 슬롯 지원.",
+      "figmaPage": "1953:9003"
     },
     {
       "name": "Number Field",
       "file": "src/components/ui/number-field.tsx",
       "story": "src/stories/number-field.story.tsx",
-      "figmaNodeId": "7781:5501",
+      "figmaNodeId": "1953:18886",
       "variants": {
         "size": [
           "Default",
@@ -414,38 +405,34 @@
           "True"
         ]
       },
-      "notes": "증감 버튼 숫자 입력. Input 컨테이너 토큰/포커스 재사용(border-input, 회색 3px 링). 좌(−)/우(+) 스텝퍼(ghost)+가운데 정렬 입력. size 28/32/36, min/max/step·clamp, 제어/비제어. 아이콘 인라인 SVG."
+      "notes": "P.V UI Kit Number Field (Node 1953:18886, Page 1953:9018). 4종 규격(xs, sm, default, lg), SEED 150ms bezier 포커스 링, 좌우 스텝퍼 버튼, spinbutton 접근성.",
+      "figmaPage": "1953:9018"
     },
     {
       "name": "Radio Group",
       "file": "src/components/ui/radio-group.tsx",
       "story": "src/stories/radio-group.story.tsx",
-      "figmaNodeId": "7669:1454",
+      "figmaNodeId": "1953:15087",
       "variants": {
-        "mobile": [
+        "Checked?": [
           "False",
           "True"
         ],
-        "selected": [
-          "False",
-          "True"
-        ],
-        "disabled": [
-          "False",
-          "True"
-        ],
-        "cardStyle": [
-          "False",
-          "True"
+        "State": [
+          "Default",
+          "Focus",
+          "Error Focus",
+          "Disabled"
         ]
       },
-      "notes": "단일 선택. 항목=라디오 원+제목(text-base)+설명(text-xs muted). 원: 미선택 bg-background+border-input+shadow / 선택 bg-foreground+흰 점(6px). cardStyle=테두리 카드. 숨긴 네이티브 radio 로 접근성. RadioGroup(context)+RadioGroupItem."
+      "notes": "P.V UI Kit Radio (Node 1953:15087) 및 Rich Radio Container (Node 1953:15215). SEED 150ms 스프링 도트 팝 모션, 햅틱(active:scale-92), cardStyle 지원.",
+      "figmaPage": "1953:9025"
     },
     {
       "name": "Segmented Control",
       "file": "src/components/ui/segmented-control.tsx",
       "story": "src/stories/segmented-control.story.tsx",
-      "figmaNodeId": "9705:88227",
+      "figmaNodeId": "1953:12386",
       "variants": {
         "segments": [
           "2",
@@ -466,175 +453,182 @@
           "Sharp"
         ]
       },
-      "notes": "단일 선택 세그먼트. 컨테이너 bg-background+p-0.5, 선택만 bg-card+shadow(흰 알약), 나머지 muted-foreground. style rounded(full)/regular(radius)/sharp(none). options/value/onValueChange. 다층 그림자는 shadow-xs 근사. Input Group(7857:9348)은 Input 슬롯(leftIcon/rightIcon/prefix/suffix)으로 커버되어 별도 미추출."
+      "notes": "P.V UI Kit Segmented Control & Tabs Pill (Node 1953:12386, Page 1953:9037). rounded-[10px] 컨테이너, SEED 150ms bezier 및 active:scale-[0.97] 햅틱 인터랙션.",
+      "figmaPage": "1953:9037"
     },
     {
       "name": "Tabs",
       "file": "src/components/ui/tabs.tsx",
       "story": "src/stories/tabs.story.tsx",
-      "figmaNodeId": "7722:82",
+      "figmaNodeId": "1953:12386",
       "variants": {
-        "orientation": [
-          "Horizontal",
-          "Vertical"
-        ],
-        "type": [
+        "Size": [
+          "Small",
           "Default",
-          "WithLine"
+          "Large"
+        ],
+        "Style": [
+          "Default (Segmented)",
+          "Line"
         ]
       },
-      "notes": "패널 전환. 합성: Tabs>TabsList>TabsTrigger/TabsContent. variant default(알약 — bg-secondary 트랙+선택 흰 카드+shadow)/line(밑줄, border-foreground). Figma muted #e2e8f0=secondary. 제어/비제어."
+      "notes": "P.V UI Kit Tabs (Node 1953:12386 & 1953:11877, Page 1953:9037). 3가지 크기, Segmented 및 Line 스타일, Icon/Counter 뱃지 슬롯, SEED 150ms bezier 햅틱 모션 지원.",
+      "figmaPage": "1953:9037"
     },
     {
       "name": "Accordion",
       "file": "src/components/ui/accordion.tsx",
       "story": "src/stories/accordion.story.tsx",
-      "figmaNodeId": "1673:58",
+      "figmaNodeId": "1953:33091",
       "variants": {
         "expanded": [
           "False",
           "True"
         ]
       },
-      "notes": "Accordion+AccordionItem. 제목행(아이콘+제목+chevron 회전)+펼침 내용+하단 구분선. type single/multiple. AccordionItem(value/title/icon/children)."
+      "notes": "P.V UI Kit Accordion (Node 1953:33091, Page 1953:8999). Line 및 Bordered 변형, Lucide ChevronDownIcon 180도 회전 모션 지원.",
+      "figmaPage": "1953:8999"
     },
     {
       "name": "Collapsible",
       "file": "src/components/ui/collapsible.tsx",
       "story": "src/stories/collapsible.story.tsx",
-      "figmaNodeId": "5677:165",
+      "figmaNodeId": "1953:9010",
       "variants": {
         "expanded": [
           "True",
           "False"
         ]
       },
-      "notes": "버튼으로 여닫는 단일 패널. 트리거(제목+chevron-down 회전)+펼침 내용. title prop + open/defaultOpen/onOpenChange 제어/비제어."
+      "notes": "P.V UI Kit Collapsible (Page 1953:9010). 버튼 트리거 접기/펼치기 및 ChevronDownIcon 연동.",
+      "figmaPage": "1953:9010"
     },
     {
       "name": "Breadcrumb",
       "file": "src/components/ui/breadcrumb.tsx",
       "story": "src/stories/breadcrumb.story.tsx",
-      "figmaNodeId": "5665:4391",
+      "figmaNodeId": "1953:30848",
       "variants": {
         "type": [
           "Chevron",
           "Slash"
         ]
       },
-      "notes": "경로 표시. items 배열 API({label,href}). 링크/separator=tertiary-foreground(2026-07-27: muted-foreground@50% 근사→전용 불투명 토큰으로 재바인딩, VariableID:10095:7149), 마지막(현재)=foreground+aria-current. separator chevron(›)/slash(/). Compact Pagination(9705:87310)은 거대 데모 프레임이라 드릴다운 필요 — 보류."
+      "notes": "P.V UI Kit Breadcrumb (Node 1953:30848, Page 1953:9004). 계층 경로 내비게이션, ChevronRightIcon 및 Slash 구분자 지원.",
+      "figmaPage": "1953:9004"
     },
     {
       "name": "Alert",
       "file": "src/components/ui/alert.tsx",
       "story": "src/stories/alert.story.tsx",
-      "figmaNodeId": "5655:4958",
+      "figmaNodeId": "1953:32858",
       "variants": {
-        "type": [
-          "Default",
-          "Info Alert",
-          "Success Alert",
-          "Warning Alert",
-          "Error Alert"
+        "Type": [
+          "Neutral",
+          "Error"
         ]
       },
-      "notes": "정보 콜아웃. type별 테두리 색@32%+배경 색@4%+아이콘 색(통일 상태토큰 info/success/warning/destructive). 제목=foreground medium, 설명=muted. icon 기본 제공(StatusIcon 인라인 SVG)/override, action 슬롯."
+      "notes": "P.V UI Kit Alert (Node 1953:32858, Page 1953:9000). 10px 라운딩 카드, Lucide 공식 아이콘 연동, Title/Description/Action/Dismiss 슬롯 지원.",
+      "figmaPage": "1953:9000"
     },
     {
       "name": "Toast",
       "file": "src/components/ui/toast.tsx",
       "story": "src/stories/toast.story.tsx",
-      "figmaNodeId": "7728:238",
+      "figmaNodeId": "2047:14610",
       "variants": {
-        "type": [
-          "Default",
+        "Type": [
+          "Simple",
           "Loading",
-          "Info Alert",
-          "Success Alert",
-          "Warning Alert",
-          "Error Alert"
+          "Line and button",
+          "Lines and button"
         ]
       },
-      "notes": "플로팅 알림 카드. popover 배경+border+shadow-popover. Loading=Spinner, 상태=색 아이콘(Alert StatusIcon 재사용). 알림 큐/타이머는 앱 담당(표현 단위)."
+      "notes": "P.V UI Kit Sonner / Toast (Node 2047:14610, Page 2047:14487). 10px 반경 플로팅 카드, 상태별 공식 Lucide 아이콘, ActionButton 및 닫기 버튼 슬롯 지원.",
+      "figmaPage": "2047:14487"
     },
     {
       "name": "Tooltip",
       "file": "src/components/ui/tooltip.tsx",
       "story": "src/stories/tooltip.story.tsx",
-      "figmaNodeId": "5685:185",
+      "figmaNodeId": "1953:11601",
       "variants": {
-        "side": [
-          "top",
-          "right",
-          "bottom",
-          "left"
+        "Side": [
+          "Top",
+          "Bottom",
+          "Left",
+          "Right"
+        ],
+        "Type": [
+          "Default",
+          "Shortcut",
+          "Formatted"
         ]
       },
-      "notes": "hover/focus 힌트. 트리거 감싸고 group-hover/focus-within 으로 다크 칩 라벨 표시(경량 CSS). bg-tooltip(#262626)+text-tooltip-foreground(흰색), 테두리/그림자 없음, rounded-radius-sm(2026-07-27: 기존 popover 흰 배경+border+shadow-overlay+radius-lg 에서 재설계, VariableID:5632:2340/5632:2339). text-xs. side 4방향. content prop."
+      "notes": "P.V UI Kit Tooltip (Node 1953:11601, Page 1953:9040). 4개 방향, 3종 타입(Default, Shortcut kbd, Formatted 2줄), SEED 150ms bezier 페이드 및 스케일 모션, 화살표 인디케이터 지원.",
+      "figmaPage": "1953:9040"
     },
     {
       "name": "Scroll Area",
       "file": "src/components/ui/scroll-area.tsx",
       "story": "src/stories/scroll-area.story.tsx",
-      "figmaNodeId": "7669:1745",
+      "figmaNodeId": "1953:14936",
       "variants": {
         "hover": [
           "True",
           "False"
         ]
       },
-      "notes": "커스텀 스크롤바 컨테이너. overflow-auto + 얇은 스크롤바(thumb=foreground@20%, ::-webkit-scrollbar). bordered(테두리+패딩) 기본. 높이는 className. Figma 하단 fade 는 선택."
+      "notes": "P.V UI Kit Scroll Area (Node 1953:14936, Page 1953:9027). 6px rounded-full 커스텀 스크롤바 및 rounded-[10px] 패널.",
+      "figmaPage": "1953:9027"
     },
     {
       "name": "Dialog",
       "file": "src/components/ui/dialog.tsx",
       "story": "src/stories/dialog.story.tsx",
-      "figmaNodeId": "7656:1889",
+      "figmaNodeId": "1953:22846",
       "variants": {
         "bareFooter": [
           "True",
           "False"
         ]
       },
-      "notes": "모달 다이얼로그. overlay.tsx의 Portal+backdrop(#101012@32%+blur)+ESC/스크롤락 재사용. 중앙 패널 max-w-448 rounded-radius-2xl bg-popover shadow-popover, X 닫기. Header/Body/Title/Description/Footer(secondary@72% 바). Figma Container(pad24·gap16)가 헤더+본문을 함께 감싸므로 본문도 좌우24px → DialogBody(px-6 pb-6)로 재현(DialogContent 직속 children은 패딩0 주의). dismissable 기본 true. controlled/uncontrolled(useControllableOpen)."
+      "notes": "P.V UI Kit Dialog (Node 1953:22846). SEED 150ms bezier 팝업 모션, 딤드 백드롭 블러(black/50), Lucide 닫기 아이콘.",
+      "figmaPage": "1953:9013"
     },
     {
       "name": "Alert Dialog",
       "file": "src/components/ui/alert-dialog.tsx",
       "story": "src/stories/alert-dialog.story.tsx",
-      "figmaNodeId": "5655:5142",
+      "figmaNodeId": "1953:32398",
       "variants": {
         "bareFooter": [
           "True",
           "False"
         ]
       },
-      "notes": "확인/취소 프리셋. Dialog 프리미티브+Button 재사용. role=alertdialog, dismissable=false(백드롭/ESC 안닫힘). title/description/cancelText/actionText/onAction/onCancel/destructive props. Cancel=secondary, Action=destructive|default Button."
+      "notes": "P.V UI Kit Alert Dialog (Node 1953:32398). ActionButton 연동, Destructive/Regular 변형, 경고 장식 아이콘 지원.",
+      "figmaPage": "1953:9001"
     },
     {
       "name": "Sheet",
       "file": "src/components/ui/sheet.tsx",
       "story": "src/stories/sheet.story.tsx",
-      "figmaNodeId": "7669:1795",
+      "figmaNodeId": "1953:14738",
       "variants": {
-        "position": [
-          "Right",
-          "Left",
-          "Bottom",
-          "Top"
-        ],
-        "withInset": [
+        "Scrollable": [
           "True",
           "False"
         ]
       },
-      "notes": "엣지 슬라이드 패널. overlay.tsx Portal+backdrop 재사용. side 4방향(flush=해당 모서리 rounded), inset=플로팅(inset-y-4 등+전체 rounded+border). X 닫기. Header/Title/Description/Footer/Close."
+      "notes": "P.V UI Kit Sheet (Node 1953:14738, Page 1953:9029). 4방향 슬라이드 패널(342px 기본 너비), SEED 200ms bezier 슬라이드 모션 및 딤드 블러 백드롭, ActionButton 및 Lucide 닫기 아이콘 지원.",
+      "figmaPage": "1953:9029"
     },
     {
       "name": "Drawer",
       "file": "src/components/ui/drawer.tsx",
       "story": "src/stories/drawer.story.tsx",
-      "figmaNodeId": "8046:330",
+      "figmaNodeId": "1962:14345",
       "variants": {
         "position": [
           "Right",
@@ -647,21 +641,23 @@
           "False"
         ]
       },
-      "notes": "Sheet 프리셋. side 기본 bottom, inset 기본 true(여백 있는 플로팅). SheetContent 래핑, Header/Title/Description/Footer/Close 를 Drawer* 로 재노출."
+      "notes": "P.V UI Kit Drawer (Node 1962:14345, Page 1953:9014). 상단 50×3px 드래그 핸들, 바텀 시트 및 SEED 200ms 모션 지원.",
+      "figmaPage": "1953:9014"
     },
     {
       "name": "Empty",
       "file": "src/components/ui/empty.tsx",
       "story": "src/stories/empty.story.tsx",
-      "figmaNodeId": "7656:2017",
-      "notes": "빈 상태 카드 스택. 버튼 영역은 children 슬롯."
+      "figmaNodeId": "1999:15672",
+      "notes": "P.V UI Kit Empty (Node 1999:15672, Page 1999:15542). 4종 Variant(Default, Outline, Background, Dashed) 및 rounded-[14px].",
+      "figmaPage": "1999:15542"
     },
     {
       "name": "Kbd",
       "file": "src/components/ui/kbd.tsx",
       "story": "src/stories/kbd.story.tsx",
-      "figmaNodeId": "7658:2132",
-      "notes": "Background×IsIcon 2x2. 네이티브 kbd 요소.",
+      "figmaNodeId": "2255:18110",
+      "notes": "P.V UI Kit Kbd (Node 2255:18110, Page 1953:9020). Default/Alt/Ghost 변형, 20px rounded-[6px] 키캡.",
       "variants": {
         "isIcon": [
           "False",
@@ -671,14 +667,15 @@
           "True",
           "False"
         ]
-      }
+      },
+      "figmaPage": "1953:9020"
     },
     {
       "name": "Loader",
       "file": "src/components/ui/loader.tsx",
       "story": "src/stories/loader.story.tsx",
-      "figmaNodeId": "9942:43552",
-      "notes": "Determinate×Size. indeterminate=8분할 스피너.",
+      "figmaNodeId": "1953:14612",
+      "notes": "P.V UI Kit Spinner & Loader (Node 1953:14612, Page 1953:9033). Lucide SpinnerIcon 연동, indeterminate 회전 및 determinate 원형 진행률 인디케이터 지원.",
       "variants": {
         "determinate": [
           "False",
@@ -688,21 +685,23 @@
           "Medium",
           "Large"
         ]
-      }
+      },
+      "figmaPage": "1953:9033"
     },
     {
       "name": "Progress",
       "file": "src/components/ui/progress.tsx",
       "story": "src/stories/progress.story.tsx",
-      "figmaNodeId": "7673:96",
-      "notes": "Meter(측정값)와 별개의 진행 표시(role=progressbar, primary)."
+      "figmaNodeId": "1953:17809",
+      "notes": "P.V UI Kit Progress (Node 1953:17809, Page 1953:9023). 6px rounded-full 트랙, SEED 300ms bezier 너비 트랜지션, 라벨행 지원.",
+      "figmaPage": "1953:9023"
     },
     {
       "name": "Aspect Ratio",
       "file": "src/components/ui/aspect-ratio.tsx",
       "story": "src/stories/aspect-ratio.story.tsx",
-      "figmaNodeId": "10178:8651",
-      "notes": "Ratio 12종 + Mask(alpha 그라디언트).",
+      "figmaNodeId": "1953:31310",
+      "notes": "P.V UI Kit Aspect Ratio (Node 1953:31310, Page 1953:31292). 16:9, 9:16, 21:9, 1:1 등 프리셋 및 rounded-[10px] 박스.",
       "variants": {
         "ratio": [
           "16:10",
@@ -718,35 +717,46 @@
           "3:4",
           "1:1"
         ]
-      }
+      },
+      "figmaPage": "1953:31292"
     },
     {
       "name": "Card",
       "file": "src/components/ui/card.tsx",
       "story": "src/stories/card.story.tsx",
-      "figmaNodeId": "7757:807",
-      "notes": "Card/CardHeader/CardTitle/CardDescription 합성."
+      "figmaNodeId": "1953:27107",
+      "notes": "P.V UI Kit Card (Node 1953:27107, Page 1953:9007). 14px 모서리 반경, CardHeader/Title/Description/Content/Footer 및 CardSection 배경 지원.",
+      "figmaPage": "1953:9007",
+      "variants": {
+        "Slot count": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
     },
     {
       "name": "Fieldset",
       "file": "src/components/ui/fieldset.tsx",
       "story": "src/stories/fieldset.story.tsx",
-      "figmaNodeId": "7759:1108",
-      "notes": "네이티브 fieldset/legend."
+      "figmaNodeId": "1953:20650",
+      "notes": "P.V UI Kit Fieldset & Form Grouping (Node 1953:20650, Page 1953:9016). 네이티브 fieldset/legend 및 16px 폼 섹션 간격 지원.",
+      "figmaPage": "1953:9016"
     },
     {
       "name": "Checkbox Group",
       "file": "src/components/ui/checkbox-group.tsx",
       "story": "src/stories/checkbox-group.story.tsx",
-      "figmaNodeId": "5675:291",
-      "notes": "기존 Checkbox 재사용, depth 들여쓰기."
+      "figmaNodeId": "1953:26531",
+      "notes": "P.V UI Kit Checkbox Group (Node 1953:26531, Page 1953:9009). Checkbox 재사용 및 depth 들여쓰기, 그룹 단위 선택/토글 지원.",
+      "figmaPage": "1953:9009"
     },
     {
       "name": "Input Group",
       "file": "src/components/ui/input-group.tsx",
       "story": "src/stories/input-group.story.tsx",
-      "figmaNodeId": "7857:9348",
-      "notes": "Additional 8종. 기존 Input 합성.",
+      "figmaNodeId": "1953:19926",
+      "notes": "P.V UI Kit Input & Input Group (Node 1953:19926, Page 1953:9018). 버튼, 뱃지, 단축키 칩, 로딩 스피너, 이너 라벨 결합 지원.",
       "variants": {
         "additional": [
           "Default",
@@ -758,130 +768,145 @@
           "LoadingSpinner",
           "InnerLabel"
         ]
-      }
+      },
+      "figmaPage": "1953:9018"
     },
     {
       "name": "Popover",
       "file": "src/components/ui/popover.tsx",
       "story": "src/stories/popover.story.tsx",
-      "figmaNodeId": "7751:2411",
-      "notes": "트리거+패널, overlay 유틸 재사용."
+      "figmaNodeId": "1953:17325",
+      "notes": "P.V UI Kit Popover (Node 1953:17325, Page 1953:9024). rounded-[14px] 카드 패널, SEED 150ms bezier 진입 모션, asChild 트리거 및 헤더/설명 슬롯 지원.",
+      "figmaPage": "1953:9024"
     },
     {
       "name": "Toolbar",
       "file": "src/components/ui/toolbar.tsx",
       "story": "src/stories/toolbar.story.tsx",
-      "figmaNodeId": "7751:1057",
-      "notes": "role=toolbar + Separator."
+      "figmaNodeId": "1953:27616",
+      "notes": "P.V UI Kit Toolbar & Button Group (Node 1953:27616, Page 1953:9006). rounded-[10px] 카드 컨테이너, role=toolbar, roving focus 키보드 탐색 지원.",
+      "figmaPage": "1953:9006"
     },
     {
       "name": "Pagination",
       "file": "src/components/ui/pagination.tsx",
       "story": "src/stories/pagination.story.tsx",
-      "figmaNodeId": "9705:87844",
-      "notes": "nav+aria-current."
+      "figmaNodeId": "1953:17986",
+      "notes": "P.V UI Kit Pagination (Node 1953:17986, Page 1953:9022). 36px 셀, 고대비 active 스타일, Lucide Chevron 아이콘 연동.",
+      "figmaPage": "1953:9022"
     },
     {
       "name": "Compact Pagination",
       "file": "src/components/ui/compact-pagination.tsx",
       "story": "src/stories/compact-pagination.story.tsx",
-      "figmaNodeId": "9705:87310",
-      "notes": "Pagination 과 구조 상이해 별도 파일."
+      "figmaNodeId": "1953:17986",
+      "notes": "P.V UI Kit Compact Pagination (Node 1953:17986, Page 1953:9022). 점(dot) 방식 페이지 인디케이터, 5-windowing, ambient 블러 및 time-based 진행률 지원.",
+      "figmaPage": "1953:9022"
     },
     {
       "name": "Form",
       "file": "src/components/ui/form.tsx",
       "story": "src/stories/form.story.tsx",
-      "figmaNodeId": "7759:1314",
-      "notes": "폼 레이아웃 래퍼."
+      "figmaNodeId": "1953:20650",
+      "notes": "P.V UI Kit Form (Page 1953:9016). Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage 컴파운드 지원.",
+      "figmaPage": "1953:9016"
     },
     {
       "name": "Menu",
       "file": "src/components/ui/menu.tsx",
       "story": "src/stories/menu.story.tsx",
-      "figmaNodeId": "7767:2802",
-      "notes": "role=menu/menuitem, .MenuItem 세트 기반."
+      "figmaNodeId": "1953:21361",
+      "notes": "P.V UI Kit Dropdown Menu (Node 1953:21361, Page 1953:9015). rounded-[10px] 패널, 3종 사이즈, SEED 150ms 햅틱 축소.",
+      "figmaPage": "1953:9015"
     },
     {
       "name": "ComboBox",
       "file": "src/components/ui/combobox.tsx",
       "story": "src/stories/combobox.story.tsx",
-      "figmaNodeId": "7758:403",
-      "notes": "combobox 패턴, Select 계열.",
+      "figmaNodeId": "1953:13582",
+      "notes": "P.V UI Kit Select & Combobox (Node 1953:13582, Page 1953:9034). 실시간 검색 Input, 그룹/단일 옵션 필터링, Lucide 모듈러 아이콘 연동.",
       "variants": {
         "isEmpty": [
           "False",
           "True"
         ]
-      }
+      },
+      "figmaPage": "1953:9034"
     },
     {
       "name": "Autocomplete",
       "file": "src/components/ui/autocomplete.tsx",
       "story": "src/stories/autocomplete.story.tsx",
-      "figmaNodeId": "7757:187",
-      "notes": "입력 필터링 제안 목록.",
+      "figmaNodeId": "1953:13582",
+      "notes": "P.V UI Kit Autocomplete & Combobox (Node 1953:13582, Page 1953:9034). 실시간 타이핑 제안 목록, SEED 150ms bezier 진입 모션.",
       "variants": {
         "isEmpty": [
           "False",
           "True"
         ]
-      }
+      },
+      "figmaPage": "1953:9034"
     },
     {
       "name": "Calendar",
       "file": "src/components/ui/calendar.tsx",
       "story": "src/stories/calendar.story.tsx",
-      "figmaNodeId": "7953:3826",
-      "notes": "grid 패턴, 셀 상태 cell variant. 날짜는 Date 내장만."
+      "figmaNodeId": "1999:6911",
+      "notes": "P.V UI Kit Calendar (Node 1999:6911, Page 1999:6574). 1Month/2Months, Presets, Single/Range 선택 모드.",
+      "figmaPage": "1999:6574"
     },
     {
       "name": "DatePicker",
       "file": "src/components/ui/date-picker.tsx",
       "story": "src/stories/date-picker.story.tsx",
-      "figmaNodeId": "7954:7493",
-      "notes": "Input 트리거 + Calendar 팝업 합성."
+      "figmaNodeId": "1999:6891",
+      "notes": "P.V UI Kit Date Picker (Node 1999:6891, Page 1999:6574). Input 트리거 + Calendar 팝업 합성, SEED 150ms bezier 진입.",
+      "figmaPage": "1999:6574"
     },
     {
       "name": "Slider",
       "file": "src/components/ui/slider.tsx",
       "story": "src/stories/slider.story.tsx",
-      "figmaNodeId": "7706:12",
-      "notes": ".SliderBar 세트 기반.",
+      "figmaNodeId": "1953:14453",
+      "notes": "P.V UI Kit Slider (Node 1953:14453, Page 1953:9032). 4px 트랙, 14px 썸, SEED 150ms active:scale-110 햅틱 모션 지원.",
       "variants": {
         "labelTop": [
           "True",
           "False"
         ]
-      }
+      },
+      "figmaPage": "1953:9032"
     },
     {
       "name": "Tooltip (withCursor)",
       "file": "src/components/ui/tooltip.tsx",
       "story": "src/stories/tooltip-cursor.story.tsx",
-      "figmaNodeId": "9695:27058",
-      "notes": "기존 Tooltip 확장(placement/cursor). 파일 공유.",
+      "figmaNodeId": "1953:11601",
+      "notes": "P.V UI Kit Tooltip (Node 1953:11601, Page 1953:9040). 4개 방향, 커서 추적 및 단축키/포맷티드 모드 지원.",
       "variants": {
         "property 1": [
           "tooltip-right",
           "tooltip-left",
           "tooltip-middle"
         ]
-      }
+      },
+      "figmaPage": "1953:9040"
     },
     {
       "name": "Accordions",
       "file": "src/components/ui/accordion.tsx",
       "story": "src/stories/accordion.story.tsx",
-      "figmaNodeId": "1673:181",
-      "notes": "추적 전용 — AccordionItem 컨테이너(SLOT). 기존 Accordion 구현이 커버, 별도 추출 없음."
+      "figmaNodeId": "1953:33091",
+      "notes": "P.V UI Kit Accordion (Node 1953:33091, Page 1953:8999). AccordionItem 컨테이너 및 Line/Bordered 변형 지원.",
+      "figmaPage": "1953:8999"
     },
     {
       "name": "File Input",
       "file": "src/components/ui/file-input.tsx",
       "story": "src/stories/file-input.story.tsx",
-      "figmaNodeId": "7751:45",
-      "notes": "Input 세트의 Type=File 변형(6종 = Size 3 × Fill 2). inputVariants 재사용, label+숨긴 input[type=file]. Fill 은 배경이 아니라 placeholder↔값 텍스트 색이라 prop 없음."
+      "figmaNodeId": "1953:18656",
+      "notes": "P.V UI Kit Input File (Node 1953:18656, Page 1953:9019). rounded-[10px], 4종 사이즈, 파일 선택 문구 및 ChevronDownIcon.",
+      "figmaPage": "1953:9019"
     }
   ]
 }

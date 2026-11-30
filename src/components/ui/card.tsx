@@ -2,29 +2,21 @@ import * as React from "react";
 import { cn } from "../../lib/utils";
 
 /**
- * Card — Figma "BO UI Kit" Card 컴포넌트(node 7757:807).
+ * Card — P.V UI Kit Card (Node 1953:27107, Page 1953:9007).
  *
- * Figma 구조: Card(세로 auto-layout, pad 24, gap 16, bg card, border 1px #e6eaf0,
- * radius 16, shadow-xs) 안에 슬롯(slot-card-container)이 있고, 슬롯 예시 콘텐츠로
- * Header(Title 18/28 medium + Description 14/20, gap 2) / Field / Button /
- * InformationRow 가 배치돼 있다. 슬롯 콘텐츠는 자유 조합이므로 children 으로 받는다.
- *
- * 파트:
- *  - Card            : 컨테이너 (p-6, gap-4, rounded-radius-2xl, border-border, bg-card, shadow-xs)
- *  - CardHeader      : 제목 묶음 (세로, gap 2 — Figma Header 7757:510)
- *  - CardTitle       : 18/28 medium, letterSpacing -0.18 (Figma 7757:511)
- *  - CardDescription : 14/20, tertiary-foreground #8d95a2 (Figma 7757:512)
- *
- * 색 매핑 주의: Figma Title fill 은 #121317 로 코드 토큰과 정확히 일치하는 값이 없어
- * 가장 가까운 card-foreground(#020618) 를 상속받게 두었다(새 토큰 발명 금지 규칙).
+ * P.V UI Kit 스펙:
+ * - 14px 모서리 반경 (rounded-[14px])
+ * - border-border, bg-card, shadow-xs
+ * - 합성 구조: Card > CardHeader (Title, Description) > CardContent > CardFooter
+ * - CardSection: 섹션 구분 및 배경 채움 (bg-secondary/40) 지원
  */
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
     <div
       ref={ref}
-      data-node-id="7757:807"
+      data-node-id="1953:27107"
       className={cn(
-        "flex w-full flex-col gap-4 rounded-radius-2xl border border-border bg-card p-6 text-card-foreground shadow-xs",
+        "flex w-full flex-col rounded-[14px] border border-border bg-card text-card-foreground shadow-xs overflow-hidden",
         className
       )}
       {...props}
@@ -35,7 +27,7 @@ Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
   ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex flex-col gap-0.5", className)} {...props} />
+    <div ref={ref} className={cn("flex flex-col gap-1 p-6 pb-3", className)} {...props} />
   )
 );
 CardHeader.displayName = "CardHeader";
@@ -44,7 +36,7 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTML
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn("text-lg font-medium leading-7 tracking-[-0.18px]", className)}
+      className={cn("text-base font-semibold leading-6 tracking-tight text-foreground", className)}
       {...props}
     />
   )
@@ -55,8 +47,46 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-tertiary-foreground", className)} {...props} />
+  <p ref={ref} className={cn("text-xs leading-normal text-muted-foreground", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 
-export { Card, CardHeader, CardTitle, CardDescription };
+const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("p-6 pt-1 text-sm text-foreground", className)} {...props} />
+  )
+);
+CardContent.displayName = "CardContent";
+
+const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("flex items-center p-6 pt-2", className)} {...props} />
+  )
+);
+CardFooter.displayName = "CardFooter";
+
+const CardSection = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & { background?: boolean }
+>(({ className, background = true, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn(
+      "border-t border-border p-4 text-xs",
+      background && "bg-secondary/40",
+      className
+    )}
+    {...props}
+  />
+));
+CardSection.displayName = "CardSection";
+
+export {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+  CardSection,
+};

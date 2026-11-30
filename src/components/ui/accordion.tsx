@@ -1,22 +1,28 @@
 import * as React from "react";
 import { cn } from "../../lib/utils";
+import { ChevronDownIcon } from "./icons";
 
 /**
- * Accordion / AccordionItem — Figma "BO UI Kit" Accordion(AccordionItem 1673:58).
+ * Accordion / AccordionItem — P.V UI Kit Accordion (Node 1953:33091 & 1953:33181, Page 1953:8999).
  *
- * 항목 = 제목행(선택 아이콘+제목+chevron) + 펼침 시 설명/내용 + 구분선. chevron 은 펼침 시 회전.
- * type single(하나만) / multiple. 제어/비제어(value). 내용 영역은 펼침 시 렌더.
- *
- * 접근성: 트리거 버튼 ↔ 패널을 useId 기반 id/aria-controls/aria-labelledby 로 연결하고
- * 패널은 role="region" (APG Accordion 패턴).
+ * P.V UI Kit 스펙:
+ * - 2가지 스타일: Line (기본 하단 구분선형) / Bordered (모서리 카드 테두리형)
+ * - ChevronDownIcon 회전 (200ms cubic-bezier(0.2, 0, 0, 1))
+ * - type single(단일 열림) / multiple(다중 열림) 지원
+ * - WAI-ARIA role="region", aria-expanded, aria-controls 완전 접근성
  */
 interface AccordionContextValue {
   isOpen: (v: string) => boolean;
   toggle: (v: string) => void;
+  variant: "line" | "bordered";
 }
 const AccordionContext = React.createContext<AccordionContextValue | null>(null);
 
-type AccordionBase = { className?: string; children?: React.ReactNode };
+type AccordionBase = {
+  className?: string;
+  variant?: "line" | "bordered";
+  children?: React.ReactNode;
+};
 export type AccordionProps = AccordionBase &
   (
     | { type?: "single"; value?: string; defaultValue?: string; onValueChange?: (v: string) => void }
@@ -24,7 +30,7 @@ export type AccordionProps = AccordionBase &
   );
 
 const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((props, ref) => {
-  const { type = "single", className, children } = props;
+  const { type = "single", variant = "line", className, children } = props;
   const isControlled = (props as { value?: unknown }).value !== undefined;
   const [internal, setInternal] = React.useState<string[]>(() => {
     const dv = (props as { defaultValue?: string | string[] }).defaultValue;
@@ -47,8 +53,16 @@ const Accordion = React.forwardRef<HTMLDivElement, AccordionProps>((props, ref) 
   };
 
   return (
-    <AccordionContext.Provider value={{ isOpen: (v) => open.includes(v), toggle }}>
-      <div ref={ref} data-node-id="1673:58" className={cn("w-full", className)}>
+    <AccordionContext.Provider value={{ isOpen: (v) => open.includes(v), toggle, variant }}>
+      <div
+        ref={ref}
+        data-node-id="1953:33091"
+        className={cn(
+          "w-full flex flex-col",
+          variant === "bordered" && "gap-2.5",
+          className
+        )}
+      >
         {children}
       </div>
     </AccordionContext.Provider>
@@ -59,9 +73,9 @@ Accordion.displayName = "Accordion";
 export interface AccordionItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   value: string;
   title: React.ReactNode;
-  /** 제목 앞 아이콘(선택) */
+  /** 제목 앞 아이콘 */
   icon?: React.ReactNode;
-  /** 하단 구분선 표시(기본 true) */
+  /** 하단 구분선 표시 여부 (line 변형 시) */
   showSeparator?: boolean;
 }
 
@@ -73,10 +87,17 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
     const baseId = React.useId();
     const triggerId = `${baseId}-trigger`;
     const panelId = `${baseId}-panel`;
+
     return (
       <div
         ref={ref}
-        className={cn("w-full", showSeparator && "border-b border-border", className)}
+        className={cn(
+          "w-full transition-colors",
+          ctx.variant === "line"
+            ? showSeparator && "border-b border-border"
+            : "rounded-[10px] border border-border bg-card px-4",
+          className
+        )}
         {...props}
       >
         <button
@@ -85,25 +106,31 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => ctx.toggle(value)}
-          className="flex w-full items-center gap-1 py-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-offset-0 focus-visible:ring-disabled/[0.07]"
+          className={cn(
+            "flex w-full items-center justify-between gap-3 py-3.5 text-left outline-none select-none",
+            "transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+            "focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:rounded-[8px]",
+            "hover:text-primary"
+          )}
         >
-          <span className="flex flex-1 items-center gap-2.5 text-sm font-medium text-foreground">
-            {icon ? <span className="inline-flex shrink-0 [&_svg]:size-5">{icon}</span> : null}
-            {title}
+          <span className="flex flex-1 items-center gap-2.5 text-sm font-medium leading-5 text-foreground">
+            {icon && <span className="inline-flex shrink-0 [&>svg]:size-4">{icon}</span>}
+            <span>{title}</span>
           </span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            aria-hidden
-            className={cn("size-5 shrink-0 text-foreground transition-transform", open && "rotate-180")}
-          >
-            <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          <ChevronDownIcon
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)]",
+              open && "rotate-180 text-foreground"
+            )}
+          />
         </button>
         {open && (
-          <div id={panelId} role="region" aria-labelledby={triggerId} className="pb-4 text-sm text-muted-foreground">
+          <div
+            id={panelId}
+            role="region"
+            aria-labelledby={triggerId}
+            className="pb-4 pt-1 text-xs leading-normal text-muted-foreground animate-in fade-in duration-200"
+          >
             {children}
           </div>
         )}

@@ -16,7 +16,7 @@ const FRUITS = [
 
 export const autocompleteStory: Story = {
   name: "Autocomplete",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7757-187",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-13582",
   controls: [
     { type: "text", name: "value", label: "value (입력 텍스트)", default: "" },
     { type: "select", name: "inputSize", label: "size", options: ["sm", "md", "lg"], default: "md" },

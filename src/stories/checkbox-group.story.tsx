@@ -4,26 +4,24 @@ import type { Story } from "../playground/types";
 
 export const checkboxGroupStory: Story = {
   name: "Checkbox Group",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=5675-291",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-26531",
   controls: [
     { type: "boolean", name: "disabled", label: "disabled (그룹)", default: false },
-    { type: "boolean", name: "mobile", label: "mobile (18px)", default: false },
     { type: "boolean", name: "withDescription", label: "with description", default: false },
   ],
   render: (args) => (
-    <div className="w-[307px]">
+    <div className="w-[300px]">
       <CheckboxGroup
         aria-label="checkbox group preview"
         defaultValue={["b"]}
         disabled={Boolean(args.disabled)}
-        mobile={Boolean(args.mobile)}
       >
         {(["a", "b", "c"] as const).map((v) => (
           <CheckboxGroupItem
             key={v}
             value={v}
-            title="Title"
-            description={args.withDescription ? "Description" : undefined}
+            title={`옵션 ${v.toUpperCase()}`}
+            description={args.withDescription ? "추가 세부 설명 텍스트입니다." : undefined}
           />
         ))}
       </CheckboxGroup>
@@ -38,18 +36,23 @@ function NestedTreeDemo() {
   const [value, setValue] = React.useState<string[]>(["one", "two"]);
   const selected = CHILDREN.filter((c) => value.includes(c));
   const allChecked = selected.length === CHILDREN.length;
-  const someChecked = selected.length > 0;
+  const someChecked = selected.length > 0 && !allChecked;
+
+  const toggleAll = (next: boolean) => {
+    setValue(next ? [...CHILDREN] : []);
+  };
+
   return (
-    <CheckboxGroup aria-label="nested checkbox group" value={value} onValueChange={setValue}>
+    <CheckboxGroup value={value} onValueChange={setValue}>
       <CheckboxGroupItem
         value="parent"
-        title="Parent"
-        checked={someChecked}
-        indeterminate={someChecked && !allChecked}
-        onCheckedChange={(next) => setValue(next ? [...CHILDREN] : [])}
+        title="전체 선택"
+        checked={allChecked}
+        indeterminate={someChecked}
+        onCheckedChange={toggleAll}
       />
       {CHILDREN.map((c) => (
-        <CheckboxGroupItem key={c} value={c} title={`Child ${c}`} depth={1} />
+        <CheckboxGroupItem key={c} value={c} title={`하위 항목 ${c}`} depth={1} />
       ))}
     </CheckboxGroup>
   );
@@ -57,37 +60,33 @@ function NestedTreeDemo() {
 
 function CheckboxGroupGallery() {
   return (
-    <div className="flex flex-wrap items-start gap-12">
-      {/* Figma 원본 구조: 0/1/2 단계 들여쓰기(16px/단계) */}
-      <div className="w-[307px] space-y-3">
-        <span className="text-sm text-muted-foreground">Figma 구조 (depth 0/1/2)</span>
-        <CheckboxGroup aria-label="depth example" defaultValue={["p1", "l1", "l2"]}>
-          <CheckboxGroupItem value="p1" title="Title" />
-          <CheckboxGroupItem value="p2" title="Title" disabled />
-          <CheckboxGroupItem value="p3" title="Title" checked indeterminate />
-          <CheckboxGroupItem value="s1" title="Title" depth={1} />
-          <CheckboxGroupItem value="s2" title="Title" depth={1} />
-          <CheckboxGroupItem value="s3" title="Title" depth={1} checked indeterminate />
-          <CheckboxGroupItem value="l1" title="Title" depth={2} />
-          <CheckboxGroupItem value="l2" title="Title" depth={2} />
-          <CheckboxGroupItem value="l3" title="Title" depth={2} />
-        </CheckboxGroup>
+    <div className="flex flex-col gap-8">
+      <div>
+        <span className="mb-2 block text-xs text-muted-foreground">
+          부모-자식 트리 (indeterminate 부분 선택)
+        </span>
+        <div className="w-[300px]">
+          <NestedTreeDemo />
+        </div>
       </div>
-
-      {/* 부모-자식 연동 tri-state */}
-      <div className="w-[280px] space-y-3">
-        <span className="text-sm text-muted-foreground">부모 tri-state (인터랙티브)</span>
-        <NestedTreeDemo />
-      </div>
-
-      {/* 설명/비활성/모바일 변형 */}
-      <div className="w-[280px] space-y-3">
-        <span className="text-sm text-muted-foreground">Description / Disabled / Mobile</span>
-        <CheckboxGroup aria-label="variants example" defaultValue={["desc"]}>
-          <CheckboxGroupItem value="desc" title="Title" description="Description" />
-          <CheckboxGroupItem value="disabled" title="Disabled" description="Description" disabled />
-          <CheckboxGroupItem value="mob" title="Mobile (18px)" mobile />
-        </CheckboxGroup>
+      <div>
+        <span className="mb-2 block text-xs text-muted-foreground">
+          설명 포함 목록
+        </span>
+        <div className="w-[300px]">
+          <CheckboxGroup defaultValue={["email"]}>
+            <CheckboxGroupItem
+              value="email"
+              title="이메일 수신"
+              description="이벤트 및 프로모션 안내를 받습니다."
+            />
+            <CheckboxGroupItem
+              value="sms"
+              title="SMS 알림"
+              description="중요 서비스 공지 및 인증번호를 수신합니다."
+            />
+          </CheckboxGroup>
+        </div>
       </div>
     </div>
   );

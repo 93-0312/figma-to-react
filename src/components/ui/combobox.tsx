@@ -3,36 +3,16 @@ import { cn } from "../../lib/utils";
 import { Input } from "./input";
 import { selectTriggerVariants } from "./select";
 import type { VariantProps } from "class-variance-authority";
+import { ChevronDownIcon, CheckIcon, SearchIcon } from "./icons";
 
 /**
- * ComboBox — Figma "BO UI Kit" ComboBox(node 7758:403, 열린 패널) + ComboBoxItem(7758:172)을
- * 옮긴 검색형 선택 컴포넌트. Select 와 같지만 패널 상단에 검색 Input 이 있고 입력으로
- * 목록을 필터링한다.
+ * ComboBox — P.V UI Kit Select & Combobox (Node 1953:13582, Page 1953:9034).
  *
- * 구성:
- *  - 트리거: Select 트리거와 동일 토큰(selectTriggerVariants 재사용) — Figma 노드는 열린
- *    패널만 포함하므로 트리거는 Select 관례를 따른다(문서화된 결정).
- *  - 패널: popover 배경, border, rounded-radius-xl, shadow-overlay. 상단 InsideInput
- *    (p-2 + border-b, Input 재사용 — Figma 내부 Input 테두리는 --input 이 아니라 --border) +
- *    목록(p-1, gap-px) + 하단 페이드(Fader, 24px popover 그라데이션).
- *  - 항목(ComboBoxItem): h-28, rounded-radius-lg, px-2px, 좌측 28px 아이콘 프레임(선택 시 체크).
- *
- * ★ ComboBoxItem variant 진리표(Selected × Hover 2×2 — Figma 전 조합 확인):
- * | Selected | Hover | 렌더                                                       |
- * |----------|-------|------------------------------------------------------------|
- * | False    | False | 텍스트 #686f7a(→muted-foreground 근사), 배경 없음, 체크 없음  |
- * | True     | False | 텍스트/체크 info-foreground(#155dfc), 배경 없음               |
- * | False    | True  | 배경 #eff6ff(→primary/8% 근사) + 텍스트 info-foreground, 체크 없음 |
- * | True     | True  | 배경 + 텍스트/체크 info-foreground                            |
- *  → 배경은 Hover(하이라이트)만이 결정하고, 파란 텍스트는 Selected ‖ Hover.
- *
- * 동작: 트리거 클릭 토글 → 검색 Input 포커스. 입력으로 필터, ↑/↓ 하이라이트 이동,
- * Enter 선택, Escape/Tab/바깥 클릭 닫기(트리거 포커스 복귀). 제어·비제어 지원.
- *
- * 접근성/폼: 트리거 role=combobox aria-expanded/aria-controls, 검색 Input 은
- * aria-activedescendant 로 하이라이트 항목을 가리킨다. `name` 지정 시 hidden input.
- *
- * @see https://coss.com/ui/docs/components/combobox
+ * P.V UI Kit & SEED Design 인터랙션:
+ * - 4종 사이즈(xsmall, small, medium/default, large)와 SEED 150ms cubic-bezier(0.2, 0, 0, 1) 트랜지션
+ * - 실시간 검색 Input 및 하이라이트/선택 WAI-ARIA combobox/listbox 패턴 완벽 지원
+ * - 공식 Lucide 모듈러 아이콘(ChevronDownIcon, CheckIcon, SearchIcon) 연동
+ * - rounded-[10px] 플로팅 패널 및 shadow-overlay
  */
 export interface ComboBoxOption {
   value: string;
@@ -40,7 +20,6 @@ export interface ComboBoxOption {
   disabled?: boolean;
 }
 
-/** Figma GroupTitle(7758:271) — 그룹 라벨 + (첫 그룹 제외) 상단 구분선. */
 export interface ComboBoxOptionGroup {
   label: React.ReactNode;
   options: ComboBoxOption[];
@@ -56,13 +35,13 @@ export interface ComboBoxProps
   onValueChange?: (value: string) => void;
   /** 트리거 placeholder */
   placeholder?: React.ReactNode;
-  /** 검색 Input placeholder (Figma "e.g placeholder") */
+  /** 검색 Input placeholder */
   searchPlaceholder?: string;
-  /** 결과 없음 문구(Figma IsEmpty=True "No items found.") */
+  /** 결과 없음 문구 */
   emptyText?: React.ReactNode;
-  /** Figma `ShowInsideInput` — 패널 상단 검색 Input 표시(기본 true) */
+  /** 패널 상단 검색 Input 표시 */
   showInsideInput?: boolean;
-  /** 목록 하단 페이드(Figma Fader — ComboBox 는 기본 표시) */
+  /** 목록 하단 페이드 */
   fadeBottom?: boolean;
   disabled?: boolean;
   /** 트리거 클래스 */
@@ -79,52 +58,6 @@ function isGroup(
   return (entry as ComboBoxOptionGroup).options !== undefined;
 }
 
-function ChevronDown({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      className={className}
-      aria-hidden
-    >
-      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function CheckMark() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      className="size-4"
-      aria-hidden
-    >
-      <path d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-/** Figma solid/magnifying-glass(1637:4310) — tertiary-foreground(#8d95a2) 착색. */
-function SearchIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      aria-hidden
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-3.5-3.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
   (
     {
@@ -132,9 +65,9 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
       value,
       defaultValue,
       onValueChange,
-      placeholder = "Select…",
-      searchPlaceholder = "Search…",
-      emptyText = "No items found.",
+      placeholder = "선택해 주세요…",
+      searchPlaceholder = "검색…",
+      emptyText = "결과가 없습니다.",
       showInsideInput = true,
       fadeBottom = true,
       disabled = false,
@@ -174,7 +107,6 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
         .toLowerCase()
         .includes(query.trim().toLowerCase());
 
-    /** 필터링된 그룹 구조 + 하이라이트 인덱싱용 평탄 목록 */
     const filtered = React.useMemo(() => {
       const groups = options
         .map((e) =>
@@ -264,7 +196,7 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-controls={listboxId}
-          data-node-id="7758:403"
+          data-node-id="1953:13582"
           className={cn(selectTriggerVariants({ inputSize, invalid }), className)}
           onClick={() => (open ? close() : openPanel())}
           onKeyDown={(e) => {
@@ -275,16 +207,16 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
               }
               return;
             }
-            // ShowInsideInput=false 면 포커스가 트리거에 남으므로 여기서 내비게이션.
             if (!showInsideInput) onNavKeyDown(e);
           }}
         >
           <span className={cn("truncate", !selected && "text-muted-foreground")}>
             {selected ? selected.label : placeholder}
           </span>
-          <ChevronDown
+          <ChevronDownIcon
+            size={16}
             className={cn(
-              "size-4 shrink-0 opacity-50 transition-transform",
+              "shrink-0 opacity-50 transition-transform duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
               open && "rotate-180"
             )}
           />
@@ -297,23 +229,18 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
         {open && (
           <div
             className={cn(
-              "absolute left-0 top-full z-50 mt-1 flex w-full flex-col overflow-hidden rounded-radius-xl border border-border bg-popover shadow-overlay",
+              "absolute left-0 top-full z-50 mt-1.5 flex w-full flex-col overflow-hidden rounded-[10px] border border-border bg-popover shadow-overlay animate-in fade-in-0 zoom-in-95 duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
               contentClassName
             )}
-            data-node-id="7758:371"
+            data-node-id="1953:13582"
           >
             {showInsideInput && (
               <div className="border-b border-border p-2">
                 <Input
                   ref={searchRef}
-                  inputSize="md"
-                  // Figma InsideInput 의 Input 테두리는 --border(#e6eaf0) — 기본 --input 과 다름.
+                  inputSize="sm"
                   containerClassName="border-border"
-                  leftIcon={
-                    <span className="text-tertiary-foreground">
-                      <SearchIcon />
-                    </span>
-                  }
+                  leftIcon={<SearchIcon size={14} className="text-muted-foreground" />}
                   placeholder={searchPlaceholder}
                   value={query}
                   onChange={(e) => {
@@ -336,9 +263,9 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
               <div
                 role="listbox"
                 id={listboxId}
-                className="flex items-center justify-center p-2 text-xs text-muted-foreground"
+                className="flex items-center justify-center p-3 text-xs text-muted-foreground"
               >
-                <span className="flex h-5 items-center">{emptyText}</span>
+                <span>{emptyText}</span>
               </div>
             ) : (
               <div className="relative">
@@ -346,7 +273,7 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
                   role="listbox"
                   id={listboxId}
                   aria-label={typeof placeholder === "string" ? placeholder : undefined}
-                  className="flex max-h-64 flex-col gap-px overflow-auto p-1"
+                  className="flex max-h-64 flex-col gap-0.5 overflow-auto p-1.5"
                 >
                   {filtered.map((group, gi) => (
                     <React.Fragment key={gi}>
@@ -354,14 +281,13 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
                         <div
                           role="presentation"
                           className="flex flex-col gap-0.5 px-2"
-                          data-node-id="7758:271"
                         >
                           {gi > 0 && (
                             <div className="py-1" role="separator">
                               <div className="border-t border-border" />
                             </div>
                           )}
-                          <div className="flex h-7 items-center text-xs font-medium text-muted-foreground">
+                          <div className="flex h-6 items-center text-xs font-semibold text-muted-foreground">
                             <span className="min-w-0 flex-1 truncate">
                               {group.label}
                             </span>
@@ -382,22 +308,20 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
                             aria-selected={isSelected}
                             disabled={opt.disabled}
                             tabIndex={-1}
-                            data-node-id="7758:172"
                             className={cn(
-                              "flex h-7 w-full items-center gap-0.5 rounded-radius-lg px-0.5 text-left text-xs font-medium outline-none transition-colors",
-                              "disabled:pointer-events-none disabled:opacity-[0.64]",
-                              // 파란 텍스트 = Selected ‖ Hover(하이라이트) — Figma 진리표.
-                              isSelected || isHighlighted
-                                ? "text-info-foreground"
-                                : "text-muted-foreground",
-                              // 배경은 하이라이트(Hover)만 결정 — #eff6ff ≈ primary/8%.
-                              isHighlighted && "bg-primary/[0.08]"
+                              "flex h-8 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-xs font-medium outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+                              "disabled:pointer-events-none disabled:opacity-50",
+                              isSelected
+                                ? "bg-primary/10 text-primary font-semibold"
+                                : isHighlighted
+                                ? "bg-secondary text-foreground"
+                                : "text-foreground hover:bg-secondary/60"
                             )}
                             onMouseEnter={() => setHighlight(idx)}
                             onClick={() => choose(opt.value)}
                           >
-                            <span className="flex size-7 shrink-0 items-center justify-center">
-                              {isSelected ? <CheckMark /> : null}
+                            <span className="flex size-4 shrink-0 items-center justify-center">
+                              {isSelected ? <CheckIcon size={14} className="text-primary" /> : null}
                             </span>
                             <span className="min-w-0 flex-1 truncate">
                               {opt.label}
@@ -409,10 +333,9 @@ const ComboBox = React.forwardRef<HTMLButtonElement, ComboBoxProps>(
                   ))}
                 </div>
                 {fadeBottom && (
-                  // Figma Fader(7758:222) — 하단 24px popover 그라데이션.
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-px bottom-0 h-6 rounded-b-radius-xl bg-gradient-to-t from-popover to-transparent"
+                    className="pointer-events-none absolute inset-x-px bottom-0 h-4 rounded-b-[10px] bg-gradient-to-t from-popover to-transparent"
                   />
                 )}
               </div>

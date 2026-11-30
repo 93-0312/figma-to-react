@@ -3,30 +3,44 @@ import type { Story } from "../playground/types";
 
 export const skeletonStory: Story = {
   name: "Skeleton",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7669-1885",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1957-49254",
   controls: [],
   render: () => (
-    // Figma Skeleton 예시 레이아웃(아바타+텍스트+버튼)을 프리미티브로 조합
-    <div className="flex w-[280px] items-center gap-4">
+    <div className="flex w-[320px] items-center gap-4 rounded-[14px] border border-border p-4 bg-card">
       <Skeleton className="size-10 rounded-full" />
-      <div className="flex flex-1 flex-col gap-1">
-        <Skeleton className="h-4 w-full" />
-        <div className="flex gap-1">
-          <Skeleton className="h-4 flex-1" />
-          <Skeleton className="h-4 flex-1" />
-        </div>
+      <div className="flex flex-1 flex-col gap-2">
+        <Skeleton className="h-4 w-3/4" />
+        <Skeleton className="h-3 w-1/2" />
       </div>
-      <Skeleton className="h-6 w-[60px]" />
+      <Skeleton className="h-8 w-16 rounded-[8px]" />
     </div>
   ),
   gallery: (
-    <div className="flex flex-col gap-3">
-      <span className="text-xs text-muted-foreground">기본 단위(크기·모양은 className)</span>
-      <Skeleton className="h-4 w-[200px]" />
-      <Skeleton className="h-4 w-[160px]" />
-      <div className="flex items-center gap-3">
-        <Skeleton className="size-12 rounded-full" />
-        <Skeleton className="h-8 w-[120px]" />
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          텍스트 및 아바타 플레이스홀더
+        </span>
+        <div className="flex flex-col gap-2 max-w-sm">
+          <Skeleton className="h-5 w-48" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-5/6" />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          카드형 컴포넌트 로딩 스켈레톤
+        </span>
+        <div className="flex w-[320px] flex-col gap-3 rounded-[14px] border border-border p-4 bg-card">
+          <Skeleton className="h-32 w-full rounded-[10px]" />
+          <Skeleton className="h-5 w-2/3" />
+          <Skeleton className="h-3 w-full" />
+          <div className="flex justify-between items-center pt-2">
+            <Skeleton className="h-4 w-20" />
+            <Skeleton className="h-8 w-20 rounded-[8px]" />
+          </div>
+        </div>
       </div>
     </div>
   ),

@@ -3,32 +3,12 @@ import { cn } from "../../lib/utils";
 import { Input, type InputProps } from "./input";
 
 /**
- * Autocomplete — Figma "BO UI Kit" Autocomplete(node 7757:187, 제안 패널) +
- * AutoCompleteItem(7757:91)을 옮긴 자동완성 입력.
+ * Autocomplete — P.V UI Kit Input Autocomplete (Node 1953:13582, Page 1953:9034).
  *
- * 구성:
- *  - 입력부: 디자인 시스템 Input 재사용(Figma Autocomplete 노드는 패널만 포함 —
- *    ComboBox 의 InsideInput 관례를 따른 문서화된 결정).
- *  - 패널: popover 배경, border, rounded-radius-xl, shadow-overlay, p-1, gap-px.
- *  - 항목(AutoCompleteItem): h-28, rounded-radius-lg, px-2, text-xs medium,
- *    텍스트 accent-foreground(#2b7fff — Select 항목과 동일 토큰).
- *
- * ★ AutoCompleteItem variant 진리표(Highlight 2조합):
- * | Highlight | 렌더                                        |
- * |-----------|---------------------------------------------|
- * | False     | 텍스트 accent-foreground, 배경 없음           |
- * | True      | + 배경 #eff6ff(→primary/8% 근사)             |
- *
- * Figma `IsEmpty` variant: 결과 없으면 p-2 중앙 "No items found."(muted-foreground, 400).
- * Figma `FadeOnBot`(기본 false): 패널 하단 24px popover 그라데이션 페이드.
- *
- * 동작: 입력하면 열리고 포함 검색으로 필터. ↑/↓ 하이라이트, Enter 선택(입력값 반영),
- * Escape 닫기, 바깥 클릭 닫기. 입력 텍스트 제어·비제어 지원.
- *
- * 접근성/폼: input 이 combobox(aria-expanded/aria-controls/aria-activedescendant,
- * aria-autocomplete=list). `name` 은 눈에 보이는 input 에 그대로 실려 폼 제출된다.
- *
- * @see https://coss.com/ui/docs/components/autocomplete
+ * P.V UI Kit & SEED Design 인터랙션:
+ * - 디자인 시스템 Input (Node 1953:18886) 기반의 타이핑 자동 완성 패널
+ * - rounded-[10px] 패널, SEED 150ms cubic-bezier(0.2, 0, 0, 1) 페이드/스케일 진입
+ * - WAI-ARIA role="combobox", aria-autocomplete="list" 완벽 지원
  */
 export interface AutocompleteOption {
   value: string;
@@ -47,9 +27,9 @@ export interface AutocompleteProps
   onValueChange?: (value: string) => void;
   /** 항목 확정(Enter/클릭) 시 */
   onSelect?: (value: string) => void;
-  /** 결과 없음 문구(Figma IsEmpty=True) */
+  /** 결과 없음 문구 */
   emptyText?: React.ReactNode;
-  /** Figma `FadeOnBot` — 패널 하단 페이드(기본 false) */
+  /** 패널 하단 페이드 */
   fadeOnBottom?: boolean;
   /** 패널 클래스 */
   contentClassName?: string;
@@ -63,7 +43,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       defaultValue = "",
       onValueChange,
       onSelect,
-      emptyText = "No items found.",
+      emptyText = "결과가 없습니다.",
       fadeOnBottom = false,
       contentClassName,
       onKeyDown,
@@ -170,33 +150,32 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
             open && filtered[highlight] ? optionId(highlight) : undefined
           }
           aria-autocomplete="list"
-          data-node-id="7757:187"
+          data-node-id="1953:13582"
           {...inputProps}
         />
 
         {open && (
           <div
             className={cn(
-              "absolute left-0 top-full z-50 mt-1 w-full overflow-hidden rounded-radius-xl border border-border bg-popover shadow-overlay",
+              "absolute left-0 top-full z-50 mt-1.5 w-full overflow-hidden rounded-[10px] border border-border bg-popover shadow-overlay animate-in fade-in-0 zoom-in-95 duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
               contentClassName
             )}
-            data-node-id="7757:186"
+            data-node-id="1953:13582"
           >
             {filtered.length === 0 ? (
-              // Figma IsEmpty=True(7757:188): p-2 중앙, muted-foreground, 400.
               <div
                 role="listbox"
                 id={listboxId}
-                className="flex items-center justify-center p-2 text-xs text-muted-foreground"
+                className="flex items-center justify-center p-3 text-xs text-muted-foreground"
               >
-                <span className="flex h-5 items-center">{emptyText}</span>
+                <span>{emptyText}</span>
               </div>
             ) : (
               <div className="relative">
                 <div
                   role="listbox"
                   id={listboxId}
-                  className="flex max-h-64 flex-col gap-px overflow-auto p-1"
+                  className="flex max-h-64 flex-col gap-0.5 overflow-auto p-1.5"
                 >
                   {filtered.map((opt, idx) => {
                     const isHighlighted = idx === highlight;
@@ -208,11 +187,11 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                         id={optionId(idx)}
                         aria-selected={isHighlighted}
                         tabIndex={-1}
-                        data-node-id="7757:91"
                         className={cn(
-                          "flex h-7 w-full items-center gap-0.5 rounded-radius-lg px-2 text-left text-xs font-medium text-accent-foreground outline-none transition-colors",
-                          // Highlight=True — bg #eff6ff ≈ primary/8%.
-                          isHighlighted && "bg-primary/[0.08]"
+                          "flex h-8 w-full items-center gap-1.5 rounded-[6px] px-2 text-left text-xs font-medium outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]",
+                          isHighlighted
+                            ? "bg-secondary text-foreground font-semibold"
+                            : "text-foreground hover:bg-secondary/60"
                         )}
                         onMouseEnter={() => setHighlight(idx)}
                         onClick={() => choose(opt.value)}
@@ -225,10 +204,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                   })}
                 </div>
                 {fadeOnBottom && (
-                  // Figma Fader(7757:143, FadeOnBot=True 시 표시) — 하단 24px 그라데이션.
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-px bottom-0 h-6 rounded-b-radius-xl bg-gradient-to-t from-popover to-transparent"
+                    className="pointer-events-none absolute inset-x-px bottom-0 h-4 rounded-b-[10px] bg-gradient-to-t from-popover to-transparent"
                   />
                 )}
               </div>

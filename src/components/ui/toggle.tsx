@@ -3,49 +3,36 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 /**
- * Toggle — Figma "BO UI Kit" Toggle 컴포넌트(node 5685:204)를 옮긴 2-state 버튼.
+ * Toggle — P.V UI Kit Toggle (Node 1999:10837, Page 1999:10681).
  *
- * Figma 변형(2026-06-16 갱신): hover 가 예전엔 `State` 한 축에 묶여 있었으나 디자이너가
- * **별도 축 `IsHovered`(True/False)** 로 분리 → `State`(Default/Active/Disabled) × `IsHovered`.
- * 이는 우리가 처음부터 hover 를 직교 CSS `:hover` 로 다룬 매핑과 1:1 로 맞는다(코드 동작 불변).
- * 상호작용/의미를 평탄화하지 않고 매핑:
- *  - `pressed`(boolean) → `State=Active`(눌림/켜짐). aria-pressed + data-state=on.
- *  - `:hover`           → `IsHovered=True` (CSS — off 일 때만 배경 변화)
- *  - `disabled`         → `State=Disabled`(CSS)
- *  - 기본               → `State=Default`
- *
- * 상태 진리표(배경/텍스트):
- *  - off                : 배경 투명, 텍스트/아이콘 foreground(#212226, 2026-07-14 갱신·이전 #1d293d) (outline 변형은 card+border)
- *  - off + hover        : 배경 card/50 (아주 옅은 오버레이), 텍스트 foreground
- *  - on (pressed)       : 배경 accent 채움(Figma 자체 바인딩은 VariableID:5632:2344 이나 값이
- *                         프로젝트 accent 토큰과 가까워 accent 재사용 — 2026-07-13 갱신 후 #eff6ff,
- *                         accent 는 #eff2f7 로 근사, 2026-07-14 갱신),
- *                         텍스트/아이콘 accent-foreground(#2b7fff = primary, VariableID:5632:2345)
- *  - on + hover         : on 과 동일(Figma Active+IsHovered=True 도 동일 — 호버로 안 바뀜)
- *  - disabled (+hover)  : opacity 50% (disabled 는 pointer-events-none 이라 hover 미발동)
- *
- * 변형: `variant` Default(테두리 없음) / Outline(border+card+shadow), `size` sm/md/lg(28/32/36),
- *       `iconOnly`(정사각 패딩).
- *
- * @see https://coss.com/ui/docs/components/toggle
+ * P.V UI Kit 스펙:
+ * - 2-state 온/오프 토글 버튼
+ * - Variant: Ghost (기본) / Outline (테두리형)
+ * - Size: sm (32px) / md (36px) / lg (44px)
+ * - SEED 150ms cubic-bezier(0.2, 0, 0, 1) 인터랙션 및 햅틱 축소 (active:scale-[0.96])
+ * - WAI-ARIA aria-pressed 및 data-state 지원
  */
 const toggleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1 rounded-radius-lg text-sm text-foreground transition-colors outline-none " +
-    "focus-visible:ring-[3px] focus-visible:ring-offset-0 focus-visible:ring-disabled/[0.07] " +
-    "disabled:pointer-events-none disabled:opacity-50 " +
-    "data-[state=off]:hover:bg-card/50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground " +
-    "[&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[8px] text-sm font-medium transition-all outline-none select-none " +
+    "focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-1 focus-visible:ring-offset-background " +
+    "disabled:pointer-events-none disabled:opacity-40 " +
+    "active:scale-[0.96]",
   {
     variants: {
       variant: {
-        // 두 변형 모두 1px 테두리를 둬서 정렬/크기가 흔들리지 않게 한다(Default 는 투명 테두리).
-        default: "border border-transparent",
-        outline: "border border-border bg-card shadow-xs",
+        default:
+          "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground data-[state=on]:bg-secondary data-[state=on]:text-foreground data-[state=on]:font-semibold",
+        ghost:
+          "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground data-[state=on]:bg-secondary data-[state=on]:text-foreground data-[state=on]:font-semibold",
+        outline:
+          "border border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground data-[state=on]:border-primary/50 data-[state=on]:bg-primary/[0.04] data-[state=on]:text-primary dark:data-[state=on]:bg-primary/[0.1] shadow-xs",
       },
       size: {
-        sm: "h-7 px-1.5",
-        md: "h-8 px-2",
-        lg: "h-9 px-2.5",
+        xs: "h-[26px] px-2 text-xs",
+        sm: "h-8 px-2.5 text-xs",
+        default: "h-9 px-3 text-sm",
+        md: "h-9 px-3 text-sm",
+        lg: "h-11 px-4 text-base",
       },
       iconOnly: {
         true: "px-0",
@@ -53,22 +40,21 @@ const toggleVariants = cva(
       },
     },
     compoundVariants: [
-      { iconOnly: true, size: "sm", class: "w-7" },
-      { iconOnly: true, size: "md", class: "w-8" },
-      { iconOnly: true, size: "lg", class: "w-9" },
+      { iconOnly: true, size: "xs", class: "w-[26px]" },
+      { iconOnly: true, size: "sm", class: "w-8" },
+      { iconOnly: true, size: "default", class: "w-9" },
+      { iconOnly: true, size: "md", class: "w-9" },
+      { iconOnly: true, size: "lg", class: "w-11" },
     ],
-    defaultVariants: { variant: "default", size: "md", iconOnly: false },
+    defaultVariants: { variant: "ghost", size: "default", iconOnly: false },
   }
 );
 
 export interface ToggleProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "type">,
     VariantProps<typeof toggleVariants> {
-  /** 눌림(켜짐) 상태 — Figma State=Active. 제어 컴포넌트로 쓸 때 사용. */
   pressed?: boolean;
-  /** 비제어 초기 눌림 상태 */
   defaultPressed?: boolean;
-  /** 눌림 상태가 바뀔 때 호출 */
   onPressedChange?: (pressed: boolean) => void;
 }
 
@@ -97,13 +83,13 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         type="button"
         aria-pressed={isOn}
         data-state={isOn ? "on" : "off"}
+        data-node-id="1999:10837"
         className={cn(toggleVariants({ variant, size, iconOnly }), className)}
         onClick={(e) => {
           if (!isControlled) setInternal((v) => !v);
           onPressedChange?.(!isOn);
           onClick?.(e);
         }}
-        data-node-id="5685:204"
         {...props}
       />
     );

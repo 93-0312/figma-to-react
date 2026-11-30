@@ -3,23 +3,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
 
 /**
- * InputOTP — Figma "BO UI Kit" Input OTP 컴포넌트(node 8060:1580)를 옮긴 슬롯형 OTP 입력.
+ * InputOTP — P.V UI Kit Input OTP 컴포넌트 (Page 1999:15927, Node 1999:16048).
+ * 슬롯형 OTP(One-Time Password) 인증번호 입력.
  *
- * 구조: [title] + [슬롯 행: InputOTPSlot×N (+ InputOTPSeparator)] + [belowText].
- * 슬롯은 children 으로 합성한다(Input/Field 와 동일한 슬롯형 접근). 6자리 3-3 그룹이
- * 기본 디자인이며, 가운데에 InputOTPSeparator 를 넣는다.
- *
- * 변형(Figma): IsLarge(False=32px / True=36px) → `isLarge` prop.
- *  - isLarge 는 context 로 하위 InputOTPSlot 에 전파된다(슬롯마다 따로 줄 필요 없음).
- *  - 개별 슬롯에서 `isLarge` 를 직접 주면 context 보다 우선한다.
- *
- * @see https://coss.com/ui/docs/components/input-otp
+ * 구조: [title] + [슬롯 행: InputOTPGroup > InputOTPSlot×N (+ InputOTPSeparator)] + [belowText].
+ * - Size: Extra small (22px), Small (28px), Default (32px), Large (36px).
+ * - Position: Default (독립 rounded-[10px]), Left, Middle, Right (연결형 그룹).
+ * - SEED 모션: 150ms cubic-bezier(0.2, 0, 0, 1) 포커스 링 애니메이션.
  */
 
-const OtpLargeContext = React.createContext<boolean>(false);
+type OtpSize = "xs" | "sm" | "default" | "lg";
+
+interface OtpContextValue {
+  size: OtpSize;
+  disabled?: boolean;
+}
+
+const OtpContext = React.createContext<OtpContextValue>({ size: "default" });
 
 export interface InputOTPProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** 큰 사이즈(슬롯 36px). 기본 false(32px). Figma IsLarge 변형 */
+  /** 크기: xs(22px), sm(28px), default(32px), lg(36px) */
+  size?: OtpSize;
+  /** 구버전 호환용 (true=lg, false=default) */
   isLarge?: boolean;
   /** 상단 제목 텍스트 */
   title?: string;
@@ -29,86 +34,132 @@ export interface InputOTPProps extends React.HTMLAttributes<HTMLDivElement> {
   belowText?: string;
   /** 하단 안내 표시 여부 */
   showBelowText?: boolean;
+  /** 비활성화 */
+  disabled?: boolean;
 }
 
 const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
   (
     {
       className,
-      isLarge = false,
+      size,
+      isLarge,
       title = "Verification code",
       showTitle = true,
       belowText = "Enter the 6-digit code sent to your email.",
       showBelowText = true,
+      disabled = false,
       children,
       ...props
     },
     ref
   ) => {
+    const resolvedSize: OtpSize = size ?? (isLarge ? "lg" : "default");
+
     return (
-      <OtpLargeContext.Provider value={isLarge}>
+      <OtpContext.Provider value={{ size: resolvedSize, disabled }}>
         <div
           ref={ref}
           className={cn("flex flex-col items-center gap-2", className)}
-          data-node-id="8060:1580"
+          data-node-id="1999:16048"
           {...props}
         >
           {showTitle ? (
-            <p className="w-full text-center text-sm font-medium text-foreground">
+            <p className="w-full text-center text-sm font-medium leading-5 text-foreground">
               {title}
             </p>
           ) : null}
           <div className="flex items-center justify-center gap-2">{children}</div>
           {showBelowText ? (
-            <p className="w-full text-center text-xs text-muted-foreground">
+            <p className="w-full text-center text-xs leading-4 text-muted-foreground">
               {belowText}
             </p>
           ) : null}
         </div>
-      </OtpLargeContext.Provider>
+      </OtpContext.Provider>
     );
   }
 );
 InputOTP.displayName = "InputOTP";
 
+/** InputOTPGroup — 연결형 슬롯 묶음 (예: 3자리 그룹) */
+const InputOTPGroup = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className, ...props }, ref) => (
+    <div ref={ref} className={cn("inline-flex items-center", className)} {...props} />
+  )
+);
+InputOTPGroup.displayName = "InputOTPGroup";
+
 const slotVariants = cva(
-  "relative flex shrink-0 items-center justify-center rounded-radius border bg-card text-sm text-foreground shadow-xs transition-[color,box-shadow]",
+  "relative flex shrink-0 items-center justify-center border bg-card text-foreground transition-all duration-150 ease-[cubic-bezier(0.2,0,0,1)] font-medium",
   {
     variants: {
-      isLarge: { true: "size-9", false: "size-8" },
-      // active = 다음 입력 위치(캐럿). 슬롯이 Input 의 "Type=Focus" 인스턴스를 그대로 쓰므로
-      // Input 과 동일한 primary/ring 파랑 테두리 + 3px/15% 글로우 링이다.
-      // (2026-07 Figma 갱신: 이전엔 disabled 회색 링이었으나 primary/ring 파랑으로 재바인딩됨.)
+      size: {
+        xs: "size-[22px] text-xs",
+        sm: "size-7 text-xs",
+        default: "size-8 text-sm",
+        lg: "size-9 text-base",
+      },
+      position: {
+        default: "rounded-[10px]",
+        left: "rounded-l-[10px] rounded-r-none border-r-0",
+        middle: "rounded-none border-r-0",
+        right: "rounded-r-[10px] rounded-l-none",
+      },
       active: {
-        true: "z-10 border-ring ring-[3px] ring-ring/[0.15]",
+        true: "z-10 border-primary ring-2 ring-primary/20",
         false: "border-input",
       },
+      hasError: {
+        true: "border-destructive text-destructive z-10",
+        false: "",
+      },
     },
-    defaultVariants: { isLarge: false, active: false },
+    defaultVariants: {
+      size: "default",
+      position: "default",
+      active: false,
+      hasError: false,
+    },
   }
 );
 
 export interface InputOTPSlotProps
   extends React.HTMLAttributes<HTMLDivElement>,
-    Omit<VariantProps<typeof slotVariants>, "isLarge"> {
+    Omit<VariantProps<typeof slotVariants>, "size"> {
   /** 표시할 글자(채워진 숫자). 없으면 빈 슬롯 */
   char?: React.ReactNode;
-  /** 사이즈 오버라이드(미지정 시 InputOTP 의 isLarge context 사용) */
+  /** 사이즈 오버라이드 */
+  size?: OtpSize;
+  /** 구버전 호환용 */
   isLarge?: boolean;
 }
 
-/**
- * InputOTPSlot — 한 자리 입력 칸.
- * 상태 진리표: 기본=빈칸(border-input) · char 있음=글자 표시(foreground) · active=링(다음 입력 위치).
- */
 const InputOTPSlot = React.forwardRef<HTMLDivElement, InputOTPSlotProps>(
-  ({ className, char, active = false, isLarge, ...props }, ref) => {
-    const ctxLarge = React.useContext(OtpLargeContext);
-    const large = isLarge ?? ctxLarge;
+  (
+    {
+      className,
+      char,
+      active = false,
+      hasError = false,
+      position = "default",
+      size,
+      isLarge,
+      ...props
+    },
+    ref
+  ) => {
+    const ctx = React.useContext(OtpContext);
+    const resolvedSize: OtpSize = size ?? (isLarge ? "lg" : ctx.size);
+
     return (
       <div
         ref={ref}
-        className={cn(slotVariants({ isLarge: large, active }), className)}
+        className={cn(
+          slotVariants({ size: resolvedSize, position, active, hasError }),
+          ctx.disabled && "opacity-50 cursor-not-allowed",
+          className
+        )}
         {...props}
       >
         {char != null ? <span className="text-center">{char}</span> : null}
@@ -118,7 +169,7 @@ const InputOTPSlot = React.forwardRef<HTMLDivElement, InputOTPSlotProps>(
 );
 InputOTPSlot.displayName = "InputOTPSlot";
 
-/** InputOTPSeparator — 슬롯 그룹 사이의 짧은 구분선(Figma 12px 점선 대시). */
+/** InputOTPSeparator — 슬롯 그룹 사이의 구분 대시 */
 const InputOTPSeparator = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -134,4 +185,4 @@ const InputOTPSeparator = React.forwardRef<
 ));
 InputOTPSeparator.displayName = "InputOTPSeparator";
 
-export { InputOTP, InputOTPSlot, InputOTPSeparator, slotVariants };
+export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator, slotVariants };

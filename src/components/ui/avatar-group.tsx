@@ -3,31 +3,37 @@ import { cn } from "../../lib/utils";
 import { Avatar, type AvatarProps } from "./avatar";
 
 /**
- * AvatarGroup — Figma "BO UI Kit" AvatarGroup(node 1696:220). Avatar 겹쳐 쌓기.
+ * AvatarGroup / Avatar Stack — P.V UI Kit Avatar Stack (Node 1953:32217, Page 1953:9002).
  *
- * 자식 Avatar 들을 음수 마진으로 겹치고 각자 2px background 테두리(ring)로 분리한다.
- * `size` 를 자식에 주입(자식이 명시하면 우선), `max` 초과분은 "+N" 아바타로 요약.
+ * P.V UI Kit 스펙:
+ * - 자식 Avatar 들을 겹쳐서 표시 (-ml-2.5)
+ * - 각 아바타별 2px ring 분리선
+ * - `max` 개수 초과분 자동 "+N" 카운터 뱃지 요약 표시
  */
 export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** 그룹 공통 아바타 크기(자식에 주입) */
+  /** 그룹 공통 아바타 크기 */
   size?: AvatarProps["size"];
-  /** 표시할 최대 개수, 초과분은 +N */
+  /** 표시할 최대 개수 */
   max?: number;
 }
 
 const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
-  ({ className, size = "md", max, children, ...props }, ref) => {
+  ({ className, size = "default", max, children, ...props }, ref) => {
     const items = React.Children.toArray(children).filter(
       React.isValidElement
     ) as React.ReactElement<AvatarProps>[];
     const shown = max != null ? items.slice(0, max) : items;
     const rest = max != null ? items.length - shown.length : 0;
+
     return (
       <div
         ref={ref}
-        data-node-id="1696:220"
+        data-node-id="1953:32217"
         className={cn(
-          "flex items-center [&>*:not(:first-child)]:-ml-3",
+          "flex items-center",
+          size === "sm" && "[&>*:not(:first-child)]:-ml-2",
+          size === "default" && "[&>*:not(:first-child)]:-ml-2.5",
+          size === "lg" && "[&>*:not(:first-child)]:-ml-3",
           className
         )}
         {...props}

@@ -3,7 +3,7 @@ import type { Story } from "../playground/types";
 
 export const meterStory: Story = {
   name: "Meter",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7664-31",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1953-17809",
   controls: [
     { type: "text", name: "value", label: "value (0~100)", default: "50" },
     { type: "text", name: "label", label: "label", default: "Label" },

@@ -6,7 +6,7 @@ const FIGMA_DATE = new Date(2026, 1, 18);
 
 export const datePickerStory: Story = {
   name: "DatePicker",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7954-7493",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1999-6891",
   controls: [
     { type: "boolean", name: "withPresets", label: "WithPresets", default: true },
     { type: "text", name: "placeholder", label: "placeholder", default: "Pick a date" },
@@ -15,7 +15,7 @@ export const datePickerStory: Story = {
   ],
   render: (args) => (
     <div className="flex h-[420px] w-[420px] justify-center pt-2">
-      <div className="w-[240px]">
+      <div className="w-[260px]">
         <DatePicker
           defaultValue={FIGMA_DATE}
           today={FIGMA_DATE}
@@ -39,18 +39,13 @@ function DatePickerGallery() {
         { label: "Invalid", props: { defaultValue: FIGMA_DATE, invalid: true } },
         { label: "Disabled", props: { defaultValue: FIGMA_DATE, disabled: true } },
       ] as const).map((s) => (
-        <div key={s.label} className="flex w-[240px] flex-col gap-1.5">
+        <div key={s.label} className="flex flex-col gap-1.5">
           <span className="text-xs text-muted-foreground">{s.label}</span>
-          <DatePicker today={FIGMA_DATE} {...s.props} />
+          <div className="w-[260px]">
+            <DatePicker {...s.props} />
+          </div>
         </div>
       ))}
-      {/* 열린 상태(Figma 기준 장면) — defaultOpen, 팝업 공간 확보 */}
-      <div className="flex h-[420px] w-[420px] flex-col gap-1.5">
-        <span className="text-xs text-muted-foreground">Open (Figma 7954:7493 장면)</span>
-        <div className="w-[240px]">
-          <DatePicker defaultValue={FIGMA_DATE} today={FIGMA_DATE} defaultOpen />
-        </div>
-      </div>
     </div>
   );
 }

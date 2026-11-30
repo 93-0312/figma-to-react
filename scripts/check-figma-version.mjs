@@ -178,4 +178,4 @@ console.log(
         ". /sync-figma 실행 필요."
     : `[check-figma] ✓ 최신 상태 (발행 version=${currentVersion})${pending}.`
 );
-process.exit(changed ? 10 : 0);
+process.exitCode = changed ? 10 : 0;

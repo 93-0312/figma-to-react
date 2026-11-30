@@ -11,7 +11,7 @@ const FIGMA_TODAY = new Date(2026, 2, 18);
 
 export const calendarStory: Story = {
   name: "Calendar",
-  docs: "https://www.figma.com/design/LFA5EyNbUdPvi8Rbuf2tJC/BO-UI-Kit?node-id=7953-3826",
+  docs: "https://www.figma.com/design/nWWbXWk6UCKXHM28os0NTd/P.V-UI-Kit?node-id=1999-6911",
   controls: [
     { type: "boolean", name: "withPresets", label: "WithPresets", default: true },
     {
@@ -42,89 +42,101 @@ function CalendarDemo({
   monthYearControl: "string" | "inputs";
   mode: "single" | "range";
 }) {
-  const [value, setValue] = React.useState<Date | null>(FIGMA_TODAY);
+  const [singleDate, setSingleDate] = React.useState<Date | null>(FIGMA_TODAY);
   const [range, setRange] = React.useState<DateRange>({
     from: new Date(2026, 2, 10),
-    to: new Date(2026, 2, 14),
+    to: new Date(2026, 2, 18),
   });
+
   return (
-    <Calendar
-      mode={mode}
-      value={value}
-      onValueChange={setValue}
-      rangeValue={range}
-      onRangeChange={setRange}
-      defaultMonth={FIGMA_TODAY}
-      today={FIGMA_TODAY}
-      withPresets={withPresets}
-      monthYearControl={monthYearControl}
-    />
+    <div className="flex justify-center p-4">
+      {mode === "range" ? (
+        <Calendar
+          mode="range"
+          rangeValue={range}
+          onRangeChange={setRange}
+          withPresets={withPresets}
+          monthYearControl={monthYearControl}
+          today={FIGMA_TODAY}
+        />
+      ) : (
+        <Calendar
+          mode="single"
+          value={singleDate}
+          onValueChange={setSingleDate}
+          withPresets={withPresets}
+          monthYearControl={monthYearControl}
+          today={FIGMA_TODAY}
+        />
+      )}
+    </div>
   );
 }
 
 function CalendarGallery() {
   return (
     <div className="flex flex-col gap-8">
-      <Labeled label="WithPresets=True · 오늘=선택=3/18 (Figma 기준 장면)">
-        <Calendar defaultValue={FIGMA_TODAY} defaultMonth={FIGMA_TODAY} today={FIGMA_TODAY} />
-      </Labeled>
-      <Labeled label="WithPresets=False">
-        <Calendar withPresets={false} defaultValue={FIGMA_TODAY} defaultMonth={FIGMA_TODAY} today={FIGMA_TODAY} />
-      </Labeled>
-      <Labeled label="Range 선택 (RangeLeft / Range / RangeRight)">
-        <Calendar
-          mode="range"
-          defaultRangeValue={{ from: new Date(2026, 2, 10), to: new Date(2026, 2, 14) }}
-          defaultMonth={FIGMA_TODAY}
-          today={FIGMA_TODAY}
-        />
-      </Labeled>
-      <Labeled label=".MiddleCalendarElement Type=Inputs (월/년 셀렉트)">
-        <Calendar
-          monthYearControl="inputs"
-          withPresets={false}
-          defaultValue={FIGMA_TODAY}
-          defaultMonth={FIGMA_TODAY}
-          today={FIGMA_TODAY}
-        />
-      </Labeled>
-      <Labeled label="비활성 날짜 (isDateDisabled — 주말)">
-        <Calendar
-          withPresets={false}
-          defaultMonth={FIGMA_TODAY}
-          today={FIGMA_TODAY}
-          isDateDisabled={(d) => d.getDay() === 0 || d.getDay() === 6}
-        />
-      </Labeled>
-      {/* .CalendarDate 8개 variant 전수 매트릭스(IsToday off/on) — Figma 세트 1:1 */}
-      <Labeled label=".CalendarDate variant 매트릭스 (Type 8종 × IsToday)">
-        <div className="flex flex-col gap-2">
-          {[false, true].map((isToday) => (
-            <div key={String(isToday)} className="flex items-center gap-2.5">
-              <span className="w-24 text-xs text-muted-foreground">
-                IsToday={String(isToday)}
-              </span>
-              <CalendarDateCell cell="default" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="nextMonth" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="hover" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="range" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="selected" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="rangeLeft" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="rangeRight" isToday={isToday}>3</CalendarDateCell>
-              <CalendarDateCell cell="muted" selectable={false} isToday={isToday}>3</CalendarDateCell>
-            </div>
-          ))}
+      {/* Figma WithPresets × monthYearControl */}
+      <div className="flex flex-wrap gap-8">
+        <div>
+          <span className="mb-2 block text-xs text-muted-foreground">
+            WithPresets=True · Control=String (Figma 기본)
+          </span>
+          <Calendar
+            defaultValue={FIGMA_TODAY}
+            today={FIGMA_TODAY}
+            withPresets
+            monthYearControl="string"
+          />
         </div>
-      </Labeled>
-    </div>
-  );
-}
+        <div>
+          <span className="mb-2 block text-xs text-muted-foreground">
+            WithPresets=False · Control=Inputs (월/년 셀렉트)
+          </span>
+          <Calendar
+            defaultValue={FIGMA_TODAY}
+            today={FIGMA_TODAY}
+            withPresets={false}
+            monthYearControl="inputs"
+          />
+        </div>
+        <div>
+          <span className="mb-2 block text-xs text-muted-foreground">
+            Range 선택 (3/10 ~ 3/18)
+          </span>
+          <Calendar
+            mode="range"
+            defaultRangeValue={{
+              from: new Date(2026, 2, 10),
+              to: new Date(2026, 2, 18),
+            }}
+            today={FIGMA_TODAY}
+            withPresets
+          />
+        </div>
+      </div>
 
-function Labeled({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="flex flex-col items-start gap-1.5">
-      <span className="text-xs text-muted-foreground">{label}</span>
-      {children}
+      {/* .CalendarDate variant 전수 시각화 */}
+      <div>
+        <span className="mb-2 block text-xs text-muted-foreground">
+          .CalendarDate 8개 Type (셀 단독)
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <CalendarDateCell cell="default">18</CalendarDateCell>
+          <CalendarDateCell cell="default" isToday>
+            18
+          </CalendarDateCell>
+          <CalendarDateCell cell="muted" selectable={false}>
+            Su
+          </CalendarDateCell>
+          <CalendarDateCell cell="hover">18</CalendarDateCell>
+          <CalendarDateCell cell="selected">18</CalendarDateCell>
+          <CalendarDateCell cell="rangeLeft">10</CalendarDateCell>
+          <CalendarDateCell cell="range">14</CalendarDateCell>
+          <CalendarDateCell cell="rangeRight">18</CalendarDateCell>
+          <CalendarDateCell cell="nextMonth">1</CalendarDateCell>
+        </div>
+      </div>
     </div>
   );
 }

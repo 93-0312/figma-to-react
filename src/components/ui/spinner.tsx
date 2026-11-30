@@ -1,18 +1,26 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../../lib/utils";
+import { SpinnerIcon } from "./icons";
 
 /**
- * Spinner — Figma "BO UI Kit" Spinner(node 7707:393). 로딩 인디케이터.
+ * Spinner — P.V UI Kit Spinner (Node 1953:14612, Page 1953:9033).
  *
- * Figma 의 회전 프레임(이미지 에셋)은 7일 만료라 라이브러리 영구성을 위해 **인라인 SVG 링 +
- * `animate-spin`** 으로 그린다(색은 currentColor 상속). size sm/md/lg(16/24/32).
+ * P.V UI Kit 스펙:
+ * - Lucide 1.0 기반 공식 SpinnerIcon 연동 + animate-spin 회전
+ * - 3가지 규격: Small (12px) / Default (16px) / Large (24px)
+ * - role="status", aria-label="로딩 중" 접근성 지원
  */
-const spinnerVariants = cva("animate-spin", {
+const spinnerVariants = cva("animate-spin text-current", {
   variants: {
-    size: { sm: "size-4", md: "size-6", lg: "size-8" },
+    size: {
+      sm: "size-3",
+      default: "size-4",
+      md: "size-4",
+      lg: "size-6",
+    },
   },
-  defaultVariants: { size: "md" },
+  defaultVariants: { size: "default" },
 });
 
 export interface SpinnerProps
@@ -20,25 +28,15 @@ export interface SpinnerProps
     VariantProps<typeof spinnerVariants> {}
 
 const Spinner = React.forwardRef<SVGSVGElement, SpinnerProps>(
-  ({ className, size, ...props }, ref) => (
-    <svg
+  ({ className, size = "default", ...props }, ref) => (
+    <SpinnerIcon
       ref={ref}
-      viewBox="0 0 24 24"
-      fill="none"
       role="status"
       aria-label="로딩 중"
-      data-node-id="7707:393"
+      data-node-id="1953:14612"
       className={cn(spinnerVariants({ size }), className)}
       {...props}
-    >
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" className="opacity-20" />
-      <path
-        d="M21 12a9 9 0 0 0-9-9"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>
+    />
   )
 );
 Spinner.displayName = "Spinner";
